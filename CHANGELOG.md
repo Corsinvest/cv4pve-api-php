@@ -10,21 +10,21 @@ The major and minor version follow Proxmox VE (9.3.x targets Proxmox VE 9.3); th
 Client generated from the API of Proxmox VE 9.3.
 
 ### Added
-- Api: cluster multipath, `getCluster()->getMultipath()`: `getOverrides()` (`readOverrides`, `setOverrides`) and `getWwid()` (`wwidIndex`, `addWwid`, `get($wwid)` with `readWwid`, `updateWwid`, `removeWwid`)
-- Api: SAN, `getCluster()->getSan()->getStatus()->status()` and `getNodes()->get($node)->getSan()`: `getIscsi()` (`getStatus()`, `getTarget()`), `getLuns()->luns()`, `getNvmeof()` (`getStatus()`, `getController()` with `controllers()`, `get($controller)->disconnect(...)`)
-- Api: NVMe-oF scan, `getNodes()->get($node)->getScan()->getNvmeof()->nvmeofscan($portal)`
-- Api: storage plugins, `getPlugins()->getStorage()->getPlugin()`: `index($origin)` and `get($type)->info()`
-- Api: node maintenance, `getNodes()->get($node)->getMaintenance()->maintenanceSet($maintenance_mode)`
-- Api: node access log, `getNodes()->get($node)->getAccessLog()`: `accessLog(...)` and `getStats()->accessLogStats(...)`
-- Api: APT history and changelogs on `/nodes/{node}/apt`: `history`, `termlog`, `installedChangelog`, `transactionChangelogs`, `updateChangelogs`
-- Api: QEMU guest agent `get-cpustats`, `get-disks`, `get-diskstats`, `get-load`
-- Api: new optional parameters, added at the end, so old calls keep working: `zone` in `addFabric` and `updateFabric`, `migrate_to_expression` in `getMatcher`, `digest` in the storage `delete`, `sync_time_on_resume` in the snapshot `rollback` and in `vmResume`
-- Api: `cidr` of `updateAlias` (cluster, qemu, lxc firewall) is optional
+- Api: cluster multipath, `getCluster()->getMultipath()`: `getOverrides()` (`readOverrides`, `setOverrides`) and `getWwid()` (`wwidIndex`, `addWwid`, `get($wwid)` with `readWwid`, `updateWwid`, `removeWwid`) ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: SAN, `getCluster()->getSan()->getStatus()->status()` and `getNodes()->get($node)->getSan()`: `getIscsi()` (`getStatus()`, `getTarget()`), `getLuns()->luns()`, `getNvmeof()` (`getStatus()`, `getController()` with `controllers()`, `get($controller)->disconnect(...)`) ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: NVMe-oF scan, `getNodes()->get($node)->getScan()->getNvmeof()->nvmeofscan($portal)` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: storage plugins, `getPlugins()->getStorage()->getPlugin()`: `index($origin)` and `get($type)->info()` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: node maintenance, `getNodes()->get($node)->getMaintenance()->maintenanceSet($maintenance_mode)` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: node access log, `getNodes()->get($node)->getAccessLog()`: `accessLog(...)` and `getStats()->accessLogStats(...)` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: APT history and changelogs on `/nodes/{node}/apt`: `history`, `termlog`, `installedChangelog`, `transactionChangelogs`, `updateChangelogs` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: QEMU guest agent `get-cpustats`, `get-disks`, `get-diskstats`, `get-load` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: new optional parameters, added at the end, so old calls keep working: `zone` in `addFabric` and `updateFabric`, `migrate_to_expression` in `getMatcher`, `digest` in the storage `delete`, `sync_time_on_resume` in the snapshot `rollback` and in `vmResume` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: `cidr` of `updateAlias` (cluster, qemu, lxc firewall) is optional ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
 
 ### Changed (breaking)
-- Api: `/storage` parameters are grouped by storage plugin and no longer sorted by name, so old calls with positional arguments send the wrong values. `create($storage, $type, ...)` drops `$authsupported` and adds `managed_multipath`, `on_volume_remove`, `fast_io_fail_tmo`, `portals`, `subsysnqn`. The storage `update(...)` now requires `$type` as first argument, drops `$server` and adds `managed_multipath`, `on_volume_remove`, `fast_io_fail_tmo`, `portals`
-- Api: `/cluster/ha/resources/{sid}/migrate` `migrate($resource_type, $node, $skip_config_check, $with_conntrack_state)` was `migrate($node)`
-- Api: `/cluster/sdn/vnets/{vnet}/ips` `$zone` is optional and comes after `$mac`: `ipcreate($ip, $mac, $zone)`, `ipdelete($ip, $mac, $zone)`, `ipupdate($ip, $mac, $vmid, $zone)` were `($ip, $zone, $mac, ...)`
+- Api: `/storage` parameters are grouped by storage plugin and no longer sorted by name, so old calls with positional arguments send the wrong values. `create($storage, $type, ...)` drops `$authsupported` and adds `managed_multipath`, `on_volume_remove`, `fast_io_fail_tmo`, `portals`, `subsysnqn`. The storage `update(...)` now requires `$type` as first argument, drops `$server` and adds `managed_multipath`, `on_volume_remove`, `fast_io_fail_tmo`, `portals` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: `/cluster/ha/resources/{sid}/migrate` `migrate($resource_type, $node, $skip_config_check, $with_conntrack_state)` was `migrate($node)` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
+- Api: `/cluster/sdn/vnets/{vnet}/ips` `$zone` is optional and comes after `$mac`: `ipcreate($ip, $mac, $zone)`, `ipdelete($ip, $mac, $zone)`, `ipupdate($ip, $mac, $vmid, $zone)` were `($ip, $zone, $mac, ...)` ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
 - Api: new parameters between the old ones, so the position of the parameters after them changed (calls with named arguments are not affected):
   - `setFlags` (Ceph): `noautoscale`
   - `setOptions` (cluster): `token_policy`
@@ -39,7 +39,7 @@ Client generated from the API of Proxmox VE 9.3.
   - qemu and lxc `remoteMigrateVm`: `allow_new_uid`
 
 ### Changed
-- `src/PveClient.php` regenerated: the classes are written in a different order
+- `src/PveClient.php` regenerated: the classes are written in a different order ([#63](https://github.com/Corsinvest/cv4pve-api-php/pull/63))
 
 ## [9.2.4] - 2026-10-03
 
