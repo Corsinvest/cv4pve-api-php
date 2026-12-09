@@ -55,6 +55,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $access;
+        /**
+         * Get Access
+         * @return PVEAccess
+         */
+        public function getAccess()
+        {
+            return $this->access ?: ($this->access = new PVEAccess($this->client));
+        }
+        /**
+         * @ignore
+         */
         private $cluster;
         /**
          * Get Cluster
@@ -79,26 +91,14 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
-        private $storage;
+        private $plugins;
         /**
-         * Get Storage
-         * @return PVEStorage
+         * Get Plugins
+         * @return PVEPlugins
          */
-        public function getStorage()
+        public function getPlugins()
         {
-            return $this->storage ?: ($this->storage = new PVEStorage($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $access;
-        /**
-         * Get Access
-         * @return PVEAccess
-         */
-        public function getAccess()
-        {
-            return $this->access ?: ($this->access = new PVEAccess($this->client));
+            return $this->plugins ?: ($this->plugins = new PVEPlugins($this->client));
         }
         /**
          * @ignore
@@ -115,6 +115,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $storage;
+        /**
+         * Get Storage
+         * @return PVEStorage
+         */
+        public function getStorage()
+        {
+            return $this->storage ?: ($this->storage = new PVEStorage($this->client));
+        }
+        /**
+         * @ignore
+         */
         private $version;
         /**
          * Get Version
@@ -125,6 +137,1717 @@ namespace Corsinvest\ProxmoxVE\Api {
             return $this->version ?: ($this->version = new PVEVersion($this->client));
         }
     }
+    /**
+     * Class PVEAccess
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccess
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+        /**
+         * @ignore
+         */
+        private $users;
+        /**
+         * Get AccessUsers
+         * @return PVEAccessUsers
+         */
+        public function getUsers()
+        {
+            return $this->users ?: ($this->users = new PVEAccessUsers($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $groups;
+        /**
+         * Get AccessGroups
+         * @return PVEAccessGroups
+         */
+        public function getGroups()
+        {
+            return $this->groups ?: ($this->groups = new PVEAccessGroups($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $roles;
+        /**
+         * Get AccessRoles
+         * @return PVEAccessRoles
+         */
+        public function getRoles()
+        {
+            return $this->roles ?: ($this->roles = new PVEAccessRoles($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $acl;
+        /**
+         * Get AccessAcl
+         * @return PVEAccessAcl
+         */
+        public function getAcl()
+        {
+            return $this->acl ?: ($this->acl = new PVEAccessAcl($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $domains;
+        /**
+         * Get AccessDomains
+         * @return PVEAccessDomains
+         */
+        public function getDomains()
+        {
+            return $this->domains ?: ($this->domains = new PVEAccessDomains($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $openid;
+        /**
+         * Get AccessOpenid
+         * @return PVEAccessOpenid
+         */
+        public function getOpenid()
+        {
+            return $this->openid ?: ($this->openid = new PVEAccessOpenid($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $tfa;
+        /**
+         * Get AccessTfa
+         * @return PVEAccessTfa
+         */
+        public function getTfa()
+        {
+            return $this->tfa ?: ($this->tfa = new PVEAccessTfa($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $ticket;
+        /**
+         * Get AccessTicket
+         * @return PVEAccessTicket
+         */
+        public function getTicket()
+        {
+            return $this->ticket ?: ($this->ticket = new PVEAccessTicket($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $vncticket;
+        /**
+         * Get AccessVncticket
+         * @return PVEAccessVncticket
+         */
+        public function getVncticket()
+        {
+            return $this->vncticket ?: ($this->vncticket = new PVEAccessVncticket($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $password;
+        /**
+         * Get AccessPassword
+         * @return PVEAccessPassword
+         */
+        public function getPassword()
+        {
+            return $this->password ?: ($this->password = new PVEAccessPassword($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $permissions;
+        /**
+         * Get AccessPermissions
+         * @return PVEAccessPermissions
+         */
+        public function getPermissions()
+        {
+            return $this->permissions ?: ($this->permissions = new PVEAccessPermissions($this->client));
+        }
+
+
+        /**
+         * Directory index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/access");
+        }
+    }
+    /**
+     * Class PVEAccessUsers
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessUsers
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemUsersAccessUserid
+         * @param userid
+         * @return PVEItemUsersAccessUserid
+         */
+        public function get($userid)
+        {
+            return new PVEItemUsersAccessUserid($this->client, $userid);
+        }
+
+        /**
+         * User index.
+         * @param bool $enabled Optional filter for enable property.
+         * @param bool $full Include group and token information.
+         * @return Result
+         */
+
+        public function index($enabled = null, $full = null)
+        {
+            $params = [
+                'enabled' => $enabled,
+                'full' => $full
+            ];
+            return $this->client->get("/access/users", $params);
+        }
+        /**
+         * Create new user.
+         * @param string $userid Full User ID, in the `name@realm` format.
+         * @param string $comment 
+         * @param string $email 
+         * @param bool $enable Enable the account (default). You can set this to '0' to disable the account
+         * @param int $expire Account expiration date (seconds since epoch). '0' means no expiration date.
+         * @param string $firstname 
+         * @param string $groups 
+         * @param string $keys Keys for two factor auth (yubico).
+         * @param string $lastname 
+         * @param string $password Initial password.
+         * @return Result
+         */
+
+        public function createUser($userid, $comment = null, $email = null, $enable = null, $expire = null, $firstname = null, $groups = null, $keys = null, $lastname = null, $password = null)
+        {
+            $params = [
+                'userid' => $userid,
+                'comment' => $comment,
+                'email' => $email,
+                'enable' => $enable,
+                'expire' => $expire,
+                'firstname' => $firstname,
+                'groups' => $groups,
+                'keys' => $keys,
+                'lastname' => $lastname,
+                'password' => $password
+            ];
+            return $this->client->create("/access/users", $params);
+        }
+    }
+    /**
+     * Class PVEItemUsersAccessUserid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemUsersAccessUserid
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+        }
+
+        /**
+         * @ignore
+         */
+        private $tfa;
+        /**
+         * Get UseridUsersAccessTfa
+         * @return PVEUseridUsersAccessTfa
+         */
+        public function getTfa()
+        {
+            return $this->tfa ?: ($this->tfa = new PVEUseridUsersAccessTfa($this->client, $this->userid));
+        }
+        /**
+         * @ignore
+         */
+        private $unlockTfa;
+        /**
+         * Get UseridUsersAccessUnlockTfa
+         * @return PVEUseridUsersAccessUnlockTfa
+         */
+        public function getUnlockTfa()
+        {
+            return $this->unlockTfa ?: ($this->unlockTfa = new PVEUseridUsersAccessUnlockTfa($this->client, $this->userid));
+        }
+        /**
+         * @ignore
+         */
+        private $token;
+        /**
+         * Get UseridUsersAccessToken
+         * @return PVEUseridUsersAccessToken
+         */
+        public function getToken()
+        {
+            return $this->token ?: ($this->token = new PVEUseridUsersAccessToken($this->client, $this->userid));
+        }
+
+
+        /**
+         * Delete user.
+         * @return Result
+         */
+
+        public function deleteUser()
+        {
+            return $this->client->delete("/access/users/{$this->userid}");
+        }
+        /**
+         * Get user configuration.
+         * @return Result
+         */
+
+        public function readUser()
+        {
+            return $this->client->get("/access/users/{$this->userid}");
+        }
+        /**
+         * Update user configuration.
+         * @param bool $append 
+         * @param string $comment 
+         * @param string $email 
+         * @param bool $enable Enable the account (default). You can set this to '0' to disable the account
+         * @param int $expire Account expiration date (seconds since epoch). '0' means no expiration date.
+         * @param string $firstname 
+         * @param string $groups 
+         * @param string $keys Keys for two factor auth (yubico).
+         * @param string $lastname 
+         * @return Result
+         */
+
+        public function updateUser($append = null, $comment = null, $email = null, $enable = null, $expire = null, $firstname = null, $groups = null, $keys = null, $lastname = null)
+        {
+            $params = [
+                'append' => $append,
+                'comment' => $comment,
+                'email' => $email,
+                'enable' => $enable,
+                'expire' => $expire,
+                'firstname' => $firstname,
+                'groups' => $groups,
+                'keys' => $keys,
+                'lastname' => $lastname
+            ];
+            return $this->client->set("/access/users/{$this->userid}", $params);
+        }
+    }
+    /**
+     * Class PVEUseridUsersAccessTfa
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEUseridUsersAccessTfa
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+        }
+
+
+
+        /**
+         * Get user TFA types (Personal and Realm).
+         * @param bool $multiple Request all entries as an array.
+         * @return Result
+         */
+
+        public function readUserTfaType($multiple = null)
+        {
+            $params = ['multiple' => $multiple];
+            return $this->client->get("/access/users/{$this->userid}/tfa", $params);
+        }
+    }
+
+    /**
+     * Class PVEUseridUsersAccessUnlockTfa
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEUseridUsersAccessUnlockTfa
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+        }
+
+
+
+        /**
+         * Unlock a user's TFA authentication.
+         * @return Result
+         */
+
+        public function unlockTfa()
+        {
+            return $this->client->set("/access/users/{$this->userid}/unlock-tfa");
+        }
+    }
+
+    /**
+     * Class PVEUseridUsersAccessToken
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEUseridUsersAccessToken
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+        }
+
+
+        /**
+         * Get ItemTokenUseridUsersAccessTokenid
+         * @param tokenid
+         * @return PVEItemTokenUseridUsersAccessTokenid
+         */
+        public function get($tokenid)
+        {
+            return new PVEItemTokenUseridUsersAccessTokenid($this->client, $this->userid, $tokenid);
+        }
+
+        /**
+         * Get user API tokens.
+         * @return Result
+         */
+
+        public function tokenIndex()
+        {
+            return $this->client->get("/access/users/{$this->userid}/token");
+        }
+    }
+    /**
+     * Class PVEItemTokenUseridUsersAccessTokenid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemTokenUseridUsersAccessTokenid
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+
+        /**
+         * @ignore
+         */
+        private $tokenid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid, $tokenid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+            $this->tokenid = $tokenid;
+        }
+
+
+
+        /**
+         * Remove API token for a specific user.
+         * @return Result
+         */
+
+        public function removeToken()
+        {
+            return $this->client->delete("/access/users/{$this->userid}/token/{$this->tokenid}");
+        }
+        /**
+         * Get specific API token information.
+         * @return Result
+         */
+
+        public function readToken()
+        {
+            return $this->client->get("/access/users/{$this->userid}/token/{$this->tokenid}");
+        }
+        /**
+         * Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
+         * @param string $comment 
+         * @param int $expire API token expiration date (seconds since epoch). '0' means no expiration date, or the maximum lifetime if the datacenter token policy sets 'default-to-max-lifetime'.
+         * @param bool $privsep Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+         * @return Result
+         */
+
+        public function generateToken($comment = null, $expire = null, $privsep = null)
+        {
+            $params = [
+                'comment' => $comment,
+                'expire' => $expire,
+                'privsep' => $privsep
+            ];
+            return $this->client->create("/access/users/{$this->userid}/token/{$this->tokenid}", $params);
+        }
+        /**
+         * Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
+         * @param string $comment 
+         * @param string $delete A list of settings you want to delete.
+         * @param int $expire API token expiration date (seconds since epoch). '0' means no expiration date.
+         * @param bool $privsep Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+         * @param bool $regenerate Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
+         * @return Result
+         */
+
+        public function updateTokenInfo($comment = null, $delete = null, $expire = null, $privsep = null, $regenerate = null)
+        {
+            $params = [
+                'comment' => $comment,
+                'delete' => $delete,
+                'expire' => $expire,
+                'privsep' => $privsep,
+                'regenerate' => $regenerate
+            ];
+            return $this->client->set("/access/users/{$this->userid}/token/{$this->tokenid}", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessGroups
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessGroups
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemGroupsAccessGroupid
+         * @param groupid
+         * @return PVEItemGroupsAccessGroupid
+         */
+        public function get($groupid)
+        {
+            return new PVEItemGroupsAccessGroupid($this->client, $groupid);
+        }
+
+        /**
+         * Group index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/access/groups");
+        }
+        /**
+         * Create new group.
+         * @param string $groupid 
+         * @param string $comment 
+         * @return Result
+         */
+
+        public function createGroup($groupid, $comment = null)
+        {
+            $params = [
+                'groupid' => $groupid,
+                'comment' => $comment
+            ];
+            return $this->client->create("/access/groups", $params);
+        }
+    }
+    /**
+     * Class PVEItemGroupsAccessGroupid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemGroupsAccessGroupid
+    {
+
+        /**
+         * @ignore
+         */
+        private $groupid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $groupid)
+        {
+            $this->client = $client;
+            $this->groupid = $groupid;
+        }
+
+
+
+        /**
+         * Delete group.
+         * @return Result
+         */
+
+        public function deleteGroup()
+        {
+            return $this->client->delete("/access/groups/{$this->groupid}");
+        }
+        /**
+         * Get group configuration.
+         * @return Result
+         */
+
+        public function readGroup()
+        {
+            return $this->client->get("/access/groups/{$this->groupid}");
+        }
+        /**
+         * Update group data.
+         * @param string $comment 
+         * @return Result
+         */
+
+        public function updateGroup($comment = null)
+        {
+            $params = ['comment' => $comment];
+            return $this->client->set("/access/groups/{$this->groupid}", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessRoles
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessRoles
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemRolesAccessRoleid
+         * @param roleid
+         * @return PVEItemRolesAccessRoleid
+         */
+        public function get($roleid)
+        {
+            return new PVEItemRolesAccessRoleid($this->client, $roleid);
+        }
+
+        /**
+         * Role index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/access/roles");
+        }
+        /**
+         * Create new role.
+         * @param string $roleid 
+         * @param string $privs 
+         * @return Result
+         */
+
+        public function createRole($roleid, $privs = null)
+        {
+            $params = [
+                'roleid' => $roleid,
+                'privs' => $privs
+            ];
+            return $this->client->create("/access/roles", $params);
+        }
+    }
+    /**
+     * Class PVEItemRolesAccessRoleid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemRolesAccessRoleid
+    {
+
+        /**
+         * @ignore
+         */
+        private $roleid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $roleid)
+        {
+            $this->client = $client;
+            $this->roleid = $roleid;
+        }
+
+
+
+        /**
+         * Delete role.
+         * @return Result
+         */
+
+        public function deleteRole()
+        {
+            return $this->client->delete("/access/roles/{$this->roleid}");
+        }
+        /**
+         * Get role configuration.
+         * @return Result
+         */
+
+        public function readRole()
+        {
+            return $this->client->get("/access/roles/{$this->roleid}");
+        }
+        /**
+         * Update an existing role.
+         * @param bool $append 
+         * @param string $privs 
+         * @return Result
+         */
+
+        public function updateRole($append = null, $privs = null)
+        {
+            $params = [
+                'append' => $append,
+                'privs' => $privs
+            ];
+            return $this->client->set("/access/roles/{$this->roleid}", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessAcl
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessAcl
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Get Access Control List (ACLs).
+         * @return Result
+         */
+
+        public function readAcl()
+        {
+            return $this->client->get("/access/acl");
+        }
+        /**
+         * Update Access Control List (add or remove permissions).
+         * @param string $path Access control path
+         * @param string $roles List of roles.
+         * @param bool $delete Remove permissions (instead of adding it).
+         * @param string $groups List of groups.
+         * @param bool $propagate Allow to propagate (inherit) permissions.
+         * @param string $tokens List of API tokens.
+         * @param string $users List of users.
+         * @return Result
+         */
+
+        public function updateAcl($path, $roles, $delete = null, $groups = null, $propagate = null, $tokens = null, $users = null)
+        {
+            $params = [
+                'path' => $path,
+                'roles' => $roles,
+                'delete' => $delete,
+                'groups' => $groups,
+                'propagate' => $propagate,
+                'tokens' => $tokens,
+                'users' => $users
+            ];
+            return $this->client->set("/access/acl", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessDomains
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessDomains
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemDomainsAccessRealm
+         * @param realm
+         * @return PVEItemDomainsAccessRealm
+         */
+        public function get($realm)
+        {
+            return new PVEItemDomainsAccessRealm($this->client, $realm);
+        }
+
+        /**
+         * Authentication domain index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/access/domains");
+        }
+        /**
+         * Add an authentication server.
+         * @param string $realm Authentication domain ID
+         * @param string $type Realm type.
+         *   Enum: ad,ldap,openid,pam,pve
+         * @param string $acr_values Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+         * @param string $audiences A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+         * @param bool $autocreate Automatically create users if they do not exist.
+         * @param string $base_dn LDAP base domain name
+         * @param string $bind_dn LDAP bind domain name
+         * @param string $capath Path to the CA certificate store
+         * @param bool $case_sensitive username is case-sensitive
+         * @param string $cert Path to the client certificate
+         * @param string $certkey Path to the client certificate key
+         * @param bool $check_connection Check bind connection to the server.
+         * @param string $client_id OpenID Client ID
+         * @param string $client_key OpenID Client Key
+         * @param string $comment Description.
+         * @param bool $default Use this as default realm
+         * @param string $domain AD domain name
+         * @param string $filter LDAP filter for user sync.
+         * @param string $group_classes The objectclasses for groups.
+         * @param string $group_dn LDAP base domain name for group sync. If not set, the base_dn will be used.
+         * @param string $group_filter LDAP filter for group sync.
+         * @param string $group_name_attr LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+         * @param bool $groups_autocreate Automatically create groups if they do not exist.
+         * @param string $groups_claim OpenID claim used to retrieve groups with.
+         * @param bool $groups_overwrite All groups will be overwritten for the user on login.
+         * @param string $issuer_url OpenID Issuer Url
+         * @param string $mode LDAP protocol mode.
+         *   Enum: ldap,ldaps,ldap+starttls
+         * @param string $password LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
+         * @param int $port Server port.
+         * @param string $prompt Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+         * @param bool $query_userinfo Enables querying the userinfo endpoint for claims values.
+         * @param string $scopes Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+         * @param bool $secure Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+         * @param string $server1 Server IP address (or DNS name)
+         * @param string $server2 Fallback Server IP address (or DNS name)
+         * @param string $sslversion LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
+         *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+         * @param string $sync_defaults_options The default options for behavior of synchronizations.
+         * @param string $sync_attributes Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+         * @param string $tfa Use Two-factor authentication.
+         * @param string $user_attr LDAP user attribute name
+         * @param string $user_classes The objectclasses for users.
+         * @param string $username_claim OpenID claim used to generate the unique username.
+         * @param bool $verify Verify the server's SSL certificate
+         * @return Result
+         */
+
+        public function create($realm, $type, $acr_values = null, $audiences = null, $autocreate = null, $base_dn = null, $bind_dn = null, $capath = null, $case_sensitive = null, $cert = null, $certkey = null, $check_connection = null, $client_id = null, $client_key = null, $comment = null, $default = null, $domain = null, $filter = null, $group_classes = null, $group_dn = null, $group_filter = null, $group_name_attr = null, $groups_autocreate = null, $groups_claim = null, $groups_overwrite = null, $issuer_url = null, $mode = null, $password = null, $port = null, $prompt = null, $query_userinfo = null, $scopes = null, $secure = null, $server1 = null, $server2 = null, $sslversion = null, $sync_defaults_options = null, $sync_attributes = null, $tfa = null, $user_attr = null, $user_classes = null, $username_claim = null, $verify = null)
+        {
+            $params = [
+                'realm' => $realm,
+                'type' => $type,
+                'acr-values' => $acr_values,
+                'audiences' => $audiences,
+                'autocreate' => $autocreate,
+                'base_dn' => $base_dn,
+                'bind_dn' => $bind_dn,
+                'capath' => $capath,
+                'case-sensitive' => $case_sensitive,
+                'cert' => $cert,
+                'certkey' => $certkey,
+                'check-connection' => $check_connection,
+                'client-id' => $client_id,
+                'client-key' => $client_key,
+                'comment' => $comment,
+                'default' => $default,
+                'domain' => $domain,
+                'filter' => $filter,
+                'group_classes' => $group_classes,
+                'group_dn' => $group_dn,
+                'group_filter' => $group_filter,
+                'group_name_attr' => $group_name_attr,
+                'groups-autocreate' => $groups_autocreate,
+                'groups-claim' => $groups_claim,
+                'groups-overwrite' => $groups_overwrite,
+                'issuer-url' => $issuer_url,
+                'mode' => $mode,
+                'password' => $password,
+                'port' => $port,
+                'prompt' => $prompt,
+                'query-userinfo' => $query_userinfo,
+                'scopes' => $scopes,
+                'secure' => $secure,
+                'server1' => $server1,
+                'server2' => $server2,
+                'sslversion' => $sslversion,
+                'sync-defaults-options' => $sync_defaults_options,
+                'sync_attributes' => $sync_attributes,
+                'tfa' => $tfa,
+                'user_attr' => $user_attr,
+                'user_classes' => $user_classes,
+                'username-claim' => $username_claim,
+                'verify' => $verify
+            ];
+            return $this->client->create("/access/domains", $params);
+        }
+    }
+    /**
+     * Class PVEItemDomainsAccessRealm
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemDomainsAccessRealm
+    {
+
+        /**
+         * @ignore
+         */
+        private $realm;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $realm)
+        {
+            $this->client = $client;
+            $this->realm = $realm;
+        }
+
+        /**
+         * @ignore
+         */
+        private $sync;
+        /**
+         * Get RealmDomainsAccessSync
+         * @return PVERealmDomainsAccessSync
+         */
+        public function getSync()
+        {
+            return $this->sync ?: ($this->sync = new PVERealmDomainsAccessSync($this->client, $this->realm));
+        }
+
+
+        /**
+         * Delete an authentication server.
+         * @return Result
+         */
+
+        public function delete()
+        {
+            return $this->client->delete("/access/domains/{$this->realm}");
+        }
+        /**
+         * Get auth server configuration.
+         * @return Result
+         */
+
+        public function read()
+        {
+            return $this->client->get("/access/domains/{$this->realm}");
+        }
+        /**
+         * Update authentication server settings.
+         * @param string $acr_values Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+         * @param string $audiences A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+         * @param bool $autocreate Automatically create users if they do not exist.
+         * @param string $base_dn LDAP base domain name
+         * @param string $bind_dn LDAP bind domain name
+         * @param string $capath Path to the CA certificate store
+         * @param bool $case_sensitive username is case-sensitive
+         * @param string $cert Path to the client certificate
+         * @param string $certkey Path to the client certificate key
+         * @param bool $check_connection Check bind connection to the server.
+         * @param string $client_id OpenID Client ID
+         * @param string $client_key OpenID Client Key
+         * @param string $comment Description.
+         * @param bool $default Use this as default realm
+         * @param string $delete A list of settings you want to delete.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @param string $domain AD domain name
+         * @param string $filter LDAP filter for user sync.
+         * @param string $group_classes The objectclasses for groups.
+         * @param string $group_dn LDAP base domain name for group sync. If not set, the base_dn will be used.
+         * @param string $group_filter LDAP filter for group sync.
+         * @param string $group_name_attr LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+         * @param bool $groups_autocreate Automatically create groups if they do not exist.
+         * @param string $groups_claim OpenID claim used to retrieve groups with.
+         * @param bool $groups_overwrite All groups will be overwritten for the user on login.
+         * @param string $issuer_url OpenID Issuer Url
+         * @param string $mode LDAP protocol mode.
+         *   Enum: ldap,ldaps,ldap+starttls
+         * @param string $password LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
+         * @param int $port Server port.
+         * @param string $prompt Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+         * @param bool $query_userinfo Enables querying the userinfo endpoint for claims values.
+         * @param string $scopes Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+         * @param bool $secure Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+         * @param string $server1 Server IP address (or DNS name)
+         * @param string $server2 Fallback Server IP address (or DNS name)
+         * @param string $sslversion LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
+         *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+         * @param string $sync_defaults_options The default options for behavior of synchronizations.
+         * @param string $sync_attributes Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+         * @param string $tfa Use Two-factor authentication.
+         * @param string $user_attr LDAP user attribute name
+         * @param string $user_classes The objectclasses for users.
+         * @param bool $verify Verify the server's SSL certificate
+         * @return Result
+         */
+
+        public function update($acr_values = null, $audiences = null, $autocreate = null, $base_dn = null, $bind_dn = null, $capath = null, $case_sensitive = null, $cert = null, $certkey = null, $check_connection = null, $client_id = null, $client_key = null, $comment = null, $default = null, $delete = null, $digest = null, $domain = null, $filter = null, $group_classes = null, $group_dn = null, $group_filter = null, $group_name_attr = null, $groups_autocreate = null, $groups_claim = null, $groups_overwrite = null, $issuer_url = null, $mode = null, $password = null, $port = null, $prompt = null, $query_userinfo = null, $scopes = null, $secure = null, $server1 = null, $server2 = null, $sslversion = null, $sync_defaults_options = null, $sync_attributes = null, $tfa = null, $user_attr = null, $user_classes = null, $verify = null)
+        {
+            $params = [
+                'acr-values' => $acr_values,
+                'audiences' => $audiences,
+                'autocreate' => $autocreate,
+                'base_dn' => $base_dn,
+                'bind_dn' => $bind_dn,
+                'capath' => $capath,
+                'case-sensitive' => $case_sensitive,
+                'cert' => $cert,
+                'certkey' => $certkey,
+                'check-connection' => $check_connection,
+                'client-id' => $client_id,
+                'client-key' => $client_key,
+                'comment' => $comment,
+                'default' => $default,
+                'delete' => $delete,
+                'digest' => $digest,
+                'domain' => $domain,
+                'filter' => $filter,
+                'group_classes' => $group_classes,
+                'group_dn' => $group_dn,
+                'group_filter' => $group_filter,
+                'group_name_attr' => $group_name_attr,
+                'groups-autocreate' => $groups_autocreate,
+                'groups-claim' => $groups_claim,
+                'groups-overwrite' => $groups_overwrite,
+                'issuer-url' => $issuer_url,
+                'mode' => $mode,
+                'password' => $password,
+                'port' => $port,
+                'prompt' => $prompt,
+                'query-userinfo' => $query_userinfo,
+                'scopes' => $scopes,
+                'secure' => $secure,
+                'server1' => $server1,
+                'server2' => $server2,
+                'sslversion' => $sslversion,
+                'sync-defaults-options' => $sync_defaults_options,
+                'sync_attributes' => $sync_attributes,
+                'tfa' => $tfa,
+                'user_attr' => $user_attr,
+                'user_classes' => $user_classes,
+                'verify' => $verify
+            ];
+            return $this->client->set("/access/domains/{$this->realm}", $params);
+        }
+    }
+    /**
+     * Class PVERealmDomainsAccessSync
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVERealmDomainsAccessSync
+    {
+
+        /**
+         * @ignore
+         */
+        private $realm;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $realm)
+        {
+            $this->client = $client;
+            $this->realm = $realm;
+        }
+
+
+
+        /**
+         * Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
+         * @param bool $dry_run If set, does not write anything.
+         * @param bool $enable_new Enable newly synced users immediately.
+         * @param bool $full DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
+         * @param bool $purge DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
+         * @param string $remove_vanished A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
+         * @param string $scope Select what to sync.
+         *   Enum: users,groups,both
+         * @return Result
+         */
+
+        public function sync($dry_run = null, $enable_new = null, $full = null, $purge = null, $remove_vanished = null, $scope = null)
+        {
+            $params = [
+                'dry-run' => $dry_run,
+                'enable-new' => $enable_new,
+                'full' => $full,
+                'purge' => $purge,
+                'remove-vanished' => $remove_vanished,
+                'scope' => $scope
+            ];
+            return $this->client->create("/access/domains/{$this->realm}/sync", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessOpenid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessOpenid
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+        /**
+         * @ignore
+         */
+        private $authUrl;
+        /**
+         * Get OpenidAccessAuthUrl
+         * @return PVEOpenidAccessAuthUrl
+         */
+        public function getAuthUrl()
+        {
+            return $this->authUrl ?: ($this->authUrl = new PVEOpenidAccessAuthUrl($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $login;
+        /**
+         * Get OpenidAccessLogin
+         * @return PVEOpenidAccessLogin
+         */
+        public function getLogin()
+        {
+            return $this->login ?: ($this->login = new PVEOpenidAccessLogin($this->client));
+        }
+
+
+        /**
+         * Directory index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/access/openid");
+        }
+    }
+    /**
+     * Class PVEOpenidAccessAuthUrl
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEOpenidAccessAuthUrl
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Get the OpenId Authorization Url for the specified realm.
+         * @param string $realm Authentication domain ID
+         * @param string $redirect_url Redirection Url. The client should set this to the used server url (location.origin).
+         * @return Result
+         */
+
+        public function authUrl($realm, $redirect_url)
+        {
+            $params = [
+                'realm' => $realm,
+                'redirect-url' => $redirect_url
+            ];
+            return $this->client->create("/access/openid/auth-url", $params);
+        }
+    }
+
+    /**
+     * Class PVEOpenidAccessLogin
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEOpenidAccessLogin
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Verify OpenID authorization code and create a ticket.
+         * @param string $code OpenId authorization code.
+         * @param string $redirect_url Redirection Url. The client should set this to the used server url (location.origin).
+         * @param string $state OpenId state.
+         * @return Result
+         */
+
+        public function login($code, $redirect_url, $state)
+        {
+            $params = [
+                'code' => $code,
+                'redirect-url' => $redirect_url,
+                'state' => $state
+            ];
+            return $this->client->create("/access/openid/login", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessTfa
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessTfa
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemTfaAccessUserid
+         * @param userid
+         * @return PVEItemTfaAccessUserid
+         */
+        public function get($userid)
+        {
+            return new PVEItemTfaAccessUserid($this->client, $userid);
+        }
+
+        /**
+         * List TFA configurations of users.
+         * @return Result
+         */
+
+        public function listTfa()
+        {
+            return $this->client->get("/access/tfa");
+        }
+    }
+    /**
+     * Class PVEItemTfaAccessUserid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemTfaAccessUserid
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+        }
+
+
+        /**
+         * Get ItemUseridTfaAccessId
+         * @param id
+         * @return PVEItemUseridTfaAccessId
+         */
+        public function get($id)
+        {
+            return new PVEItemUseridTfaAccessId($this->client, $this->userid, $id);
+        }
+
+        /**
+         * List TFA configurations of users.
+         * @return Result
+         */
+
+        public function listUserTfa()
+        {
+            return $this->client->get("/access/tfa/{$this->userid}");
+        }
+        /**
+         * Add a TFA entry for a user.
+         * @param string $type TFA Entry Type.
+         *   Enum: totp,u2f,webauthn,recovery,yubico
+         * @param string $challenge When responding to a u2f challenge: the original challenge string
+         * @param string $description A description to distinguish multiple entries from one another
+         * @param string $password The current password of the user performing the change.
+         * @param string $totp A totp URI.
+         * @param string $value The current value for the provided totp URI, or a Webauthn/U2F challenge response
+         * @return Result
+         */
+
+        public function addTfaEntry($type, $challenge = null, $description = null, $password = null, $totp = null, $value = null)
+        {
+            $params = [
+                'type' => $type,
+                'challenge' => $challenge,
+                'description' => $description,
+                'password' => $password,
+                'totp' => $totp,
+                'value' => $value
+            ];
+            return $this->client->create("/access/tfa/{$this->userid}", $params);
+        }
+    }
+    /**
+     * Class PVEItemUseridTfaAccessId
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemUseridTfaAccessId
+    {
+
+        /**
+         * @ignore
+         */
+        private $userid;
+
+        /**
+         * @ignore
+         */
+        private $id;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $userid, $id)
+        {
+            $this->client = $client;
+            $this->userid = $userid;
+            $this->id = $id;
+        }
+
+
+
+        /**
+         * Delete a TFA entry by ID.
+         * @param string $password The current password of the user performing the change.
+         * @return Result
+         */
+
+        public function deleteTfa($password = null)
+        {
+            $params = ['password' => $password];
+            return $this->client->delete("/access/tfa/{$this->userid}/{$this->id}", $params);
+        }
+        /**
+         * Fetch a requested TFA entry if present.
+         * @return Result
+         */
+
+        public function getTfaEntry()
+        {
+            return $this->client->get("/access/tfa/{$this->userid}/{$this->id}");
+        }
+        /**
+         * Add a TFA entry for a user.
+         * @param string $description A description to distinguish multiple entries from one another
+         * @param bool $enable Whether the entry should be enabled for login.
+         * @param string $password The current password of the user performing the change.
+         * @return Result
+         */
+
+        public function updateTfaEntry($description = null, $enable = null, $password = null)
+        {
+            $params = [
+                'description' => $description,
+                'enable' => $enable,
+                'password' => $password
+            ];
+            return $this->client->set("/access/tfa/{$this->userid}/{$this->id}", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessTicket
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessTicket
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Dummy. Useful for formatters which want to provide a login page.
+         * @return Result
+         */
+
+        public function getTicket()
+        {
+            return $this->client->get("/access/ticket");
+        }
+        /**
+         * Create or verify authentication ticket.
+         * @param string $password The secret password. This can also be a valid ticket.
+         * @param string $username User name
+         * @param bool $new_format This parameter is now ignored and assumed to be 1.
+         * @param string $otp One-time password for Two-factor authentication.
+         * @param string $path Verify ticket, and check if user have access 'privs' on 'path'
+         * @param string $privs Verify ticket, and check if user have access 'privs' on 'path'
+         * @param string $realm You can optionally pass the realm using this parameter. Normally the realm is simply added to the username &lt;username&gt;@&lt;realm&gt;.
+         * @param string $tfa_challenge The signed TFA challenge string the user wants to respond to.
+         * @return Result
+         */
+
+        public function createTicket($password, $username, $new_format = null, $otp = null, $path = null, $privs = null, $realm = null, $tfa_challenge = null)
+        {
+            $params = [
+                'password' => $password,
+                'username' => $username,
+                'new-format' => $new_format,
+                'otp' => $otp,
+                'path' => $path,
+                'privs' => $privs,
+                'realm' => $realm,
+                'tfa-challenge' => $tfa_challenge
+            ];
+            return $this->client->create("/access/ticket", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessVncticket
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessVncticket
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * verify VNC authentication ticket.
+         * @param string $authid UserId or token
+         * @param string $path Verify ticket, and check if user have access 'privs' on 'path'
+         * @param string $privs Verify ticket, and check if user have access 'privs' on 'path'
+         * @param string $vncticket The VNC ticket.
+         * @param int $port Verify that the ticket is valid for this port.
+         * @return Result
+         */
+
+        public function verifyVncTicket($authid, $path, $privs, $vncticket, $port = null)
+        {
+            $params = [
+                'authid' => $authid,
+                'path' => $path,
+                'privs' => $privs,
+                'vncticket' => $vncticket,
+                'port' => $port
+            ];
+            return $this->client->create("/access/vncticket", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessPassword
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessPassword
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Change user password.
+         * @param string $password The new password.
+         * @param string $userid Full User ID, in the `name@realm` format.
+         * @param string $confirmation_password The current password of the user performing the change.
+         * @return Result
+         */
+
+        public function changePassword($password, $userid, $confirmation_password = null)
+        {
+            $params = [
+                'password' => $password,
+                'userid' => $userid,
+                'confirmation-password' => $confirmation_password
+            ];
+            return $this->client->set("/access/password", $params);
+        }
+    }
+
+    /**
+     * Class PVEAccessPermissions
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessPermissions
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Retrieve effective permissions of given user/token.
+         * @param string $path Only dump this specific path, not the whole tree.
+         * @param string $userid User ID or full API token ID
+         * @return Result
+         */
+
+        public function permissions($path = null, $userid = null)
+        {
+            $params = [
+                'path' => $path,
+                'userid' => $userid
+            ];
+            return $this->client->get("/access/permissions", $params);
+        }
+    }
+
     /**
      * Class PVECluster
      * @package Corsinvest\VE\ProxmoxVE\Api
@@ -276,6 +1999,30 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function getCeph()
         {
             return $this->ceph ?: ($this->ceph = new PVEClusterCeph($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $multipath;
+        /**
+         * Get ClusterMultipath
+         * @return PVEClusterMultipath
+         */
+        public function getMultipath()
+        {
+            return $this->multipath ?: ($this->multipath = new PVEClusterMultipath($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $san;
+        /**
+         * Get ClusterSan
+         * @return PVEClusterSan
+         */
+        public function getSan()
+        {
+            return $this->san ?: ($this->san = new PVEClusterSan($this->client));
         }
         /**
          * @ignore
@@ -461,11 +2208,12 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $remove_job Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file.
          *   Enum: local,full
          * @param string $schedule Storage replication schedule. The format is a subset of `systemd` calendar events.
+         * @param bool $skip_freeze_fs Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
          * @param string $source For internal use, to detect if the guest was stolen.
          * @return Result
          */
 
-        public function create($id, $target, $type, $comment = null, $disable = null, $rate = null, $remove_job = null, $schedule = null, $source = null)
+        public function create($id, $target, $type, $comment = null, $disable = null, $rate = null, $remove_job = null, $schedule = null, $skip_freeze_fs = null, $source = null)
         {
             $params = [
                 'id' => $id,
@@ -476,6 +2224,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'rate' => $rate,
                 'remove_job' => $remove_job,
                 'schedule' => $schedule,
+                'skip-freeze-fs' => $skip_freeze_fs,
                 'source' => $source
             ];
             return $this->client->create("/cluster/replication", $params);
@@ -542,11 +2291,12 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $remove_job Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file.
          *   Enum: local,full
          * @param string $schedule Storage replication schedule. The format is a subset of `systemd` calendar events.
+         * @param bool $skip_freeze_fs Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
          * @param string $source For internal use, to detect if the guest was stolen.
          * @return Result
          */
 
-        public function update($comment = null, $delete = null, $digest = null, $disable = null, $rate = null, $remove_job = null, $schedule = null, $source = null)
+        public function update($comment = null, $delete = null, $digest = null, $disable = null, $rate = null, $remove_job = null, $schedule = null, $skip_freeze_fs = null, $source = null)
         {
             $params = [
                 'comment' => $comment,
@@ -556,6 +2306,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'rate' => $rate,
                 'remove_job' => $remove_job,
                 'schedule' => $schedule,
+                'skip-freeze-fs' => $skip_freeze_fs,
                 'source' => $source
             ];
             return $this->client->set("/cluster/replication/{$this->id}", $params);
@@ -1854,6 +3605,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $name Name of the matcher.
          * @param string $comment Comment
          * @param bool $disable Disable this matcher
+         * @param string $expression Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
          * @param bool $invert_match Invert match of the whole matcher
          * @param array $match_calendar Match notification timestamp
          * @param array $match_field Metadata fields to match (regex or exact match). Must be in the form (regex|exact):&lt;field&gt;=&lt;value&gt;
@@ -1864,12 +3616,13 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function createMatcher($name, $comment = null, $disable = null, $invert_match = null, $match_calendar = null, $match_field = null, $match_severity = null, $mode = null, $target = null)
+        public function createMatcher($name, $comment = null, $disable = null, $expression = null, $invert_match = null, $match_calendar = null, $match_field = null, $match_severity = null, $mode = null, $target = null)
         {
             $params = [
                 'name' => $name,
                 'comment' => $comment,
                 'disable' => $disable,
+                'expression' => $expression,
                 'invert-match' => $invert_match,
                 'match-calendar' => $match_calendar,
                 'match-field' => $match_field,
@@ -1918,12 +3671,14 @@ namespace Corsinvest\ProxmoxVE\Api {
         }
         /**
          * Return a specific matcher
+         * @param bool $migrate_to_expression Automatically translate existing 'match-*', 'invert-match' and 'mode' to an equivalent matching 'expression'.
          * @return Result
          */
 
-        public function getMatcher()
+        public function getMatcher($migrate_to_expression = null)
         {
-            return $this->client->get("/cluster/notifications/matchers/{$this->name}");
+            $params = ['migrate-to-expression' => $migrate_to_expression];
+            return $this->client->get("/cluster/notifications/matchers/{$this->name}", $params);
         }
         /**
          * Update existing matcher
@@ -1931,6 +3686,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param array $delete A list of settings you want to delete.
          * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
          * @param bool $disable Disable this matcher
+         * @param string $expression Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
          * @param bool $invert_match Invert match of the whole matcher
          * @param array $match_calendar Match notification timestamp
          * @param array $match_field Metadata fields to match (regex or exact match). Must be in the form (regex|exact):&lt;field&gt;=&lt;value&gt;
@@ -1941,13 +3697,14 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function updateMatcher($comment = null, $delete = null, $digest = null, $disable = null, $invert_match = null, $match_calendar = null, $match_field = null, $match_severity = null, $mode = null, $target = null)
+        public function updateMatcher($comment = null, $delete = null, $digest = null, $disable = null, $expression = null, $invert_match = null, $match_calendar = null, $match_field = null, $match_severity = null, $mode = null, $target = null)
         {
             $params = [
                 'comment' => $comment,
                 'delete' => $delete,
                 'digest' => $digest,
                 'disable' => $disable,
+                'expression' => $expression,
                 'invert-match' => $invert_match,
                 'match-calendar' => $match_calendar,
                 'match-field' => $match_field,
@@ -2100,7 +3857,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * Add a custom CPU model definition.
          * @param string $cputype Name for the custom CPU model. The 'custom-' prefix is optional.
          * @param string $reported_model CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS.
-         *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+         *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
          * @param string $flags List of additional CPU flags separated by ';'. Use '+FLAG' to enable, '-FLAG' to disable a flag. There is a special 'nested-virt' shorthand which controls nested virtualization for the current CPU ('svm' for AMD and 'vmx' for Intel). Custom CPU models can specify any flag supported by QEMU/KVM, VM-specific flags must be from the following set for security reasons: aes, amd-no-ssb, amd-ssbd, hv-evmcs, hv-tlbflush, ibpb, md-clear, nested-virt, pcid, pdpe1gb, spec-ctrl, ssbd, virt-ssbd
          * @param int $guest_phys_bits Number of physical address bits available to the guest.
          * @param bool $hidden Do not identify as a KVM virtual machine. Only affects vCPUs with x86-64 architecture.
@@ -2181,7 +3938,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param int $level Maximum input value for the basic CPUID leaves the guest can query - that is the vendor (leaf 0), family/model/stepping and feature bits (leaf 1), cache and topology info (leaves 4 and B), and so on. Higher-numbered leaves are hidden. Setting '30' is a common workaround for Hyper-V boot failures on Windows guests running on recent Intel hosts. Only applies when the vCPU architecture is x86_64.
          * @param string $phys_bits The physical memory address bits that are reported to the guest OS. Should be smaller or equal to the host's. Set to 'host' to use value from host CPU, but note that doing so will break live migration to CPUs with other values.
          * @param string $reported_model CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS.
-         *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+         *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
          * @return Result
          */
 
@@ -3448,7 +5205,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function updateAlias($cidr, $comment = null, $digest = null, $rename = null)
+        public function updateAlias($cidr = null, $comment = null, $digest = null, $rename = null)
         {
             $params = [
                 'cidr' => $cidr,
@@ -3654,9 +5411,9 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $mode Backup mode.
          *   Enum: snapshot,suspend,stop
          * @param string $node Only run if executed on this node.
-         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-         *   Enum: auto,legacy-sendmail,notification-system
+         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+         *   Enum: auto,legacy-sendmail,notification-system,none
          * @param string $pbs_change_detection_mode PBS mode used to detect file changes and switch encoding format for container backups.
          *   Enum: legacy,data,metadata
          * @param string $performance Other performance-related settings.
@@ -3804,9 +5561,9 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $mode Backup mode.
          *   Enum: snapshot,suspend,stop
          * @param string $node Only run if executed on this node.
-         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-         *   Enum: auto,legacy-sendmail,notification-system
+         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+         *   Enum: auto,legacy-sendmail,notification-system,none
          * @param string $pbs_change_detection_mode PBS mode used to detect file changes and switch encoding format for container backups.
          *   Enum: legacy,data,metadata
          * @param string $performance Other performance-related settings.
@@ -4276,13 +6033,22 @@ namespace Corsinvest\ProxmoxVE\Api {
 
         /**
          * Request resource migration (online) to another node.
+         * @param string $resource_type The resource type. Automatically determined from the service ID.
+         *   Enum: ct,vm
          * @param string $node Target node.
+         * @param bool $skip_config_check For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
+         * @param bool $with_conntrack_state Whether to migrate conntrack entries for running VMs.
          * @return Result
          */
 
-        public function migrate($node)
+        public function migrate($resource_type, $node, $skip_config_check = null, $with_conntrack_state = null)
         {
-            $params = ['node' => $node];
+            $params = [
+                'resource-type' => $resource_type,
+                'node' => $node,
+                'skip-config-check' => $skip_config_check,
+                'with-conntrack-state' => $with_conntrack_state
+            ];
             return $this->client->create("/cluster/ha/resources/{$this->sid}/migrate", $params);
         }
     }
@@ -4985,7 +6751,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $type ACME challenge type.
          *   Enum: dns,standalone
          * @param string $api API plugin name
-         *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+         *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
          * @param string $data DNS plugin data. (base64 encoded)
          * @param bool $disable Flag to disable the config.
          * @param string $nodes List of cluster node names.
@@ -5055,7 +6821,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Update ACME plugin configuration.
          * @param string $api API plugin name
-         *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+         *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
          * @param string $data DNS plugin data. (base64 encoded)
          * @param string $delete A list of settings you want to delete.
          * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
@@ -5526,7 +7292,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $service_type Ceph daemon type to restart cluster-wide.
          *   Enum: mon,mgr,mds,osd
          * @param bool $dry_run Log the plan (which daemons would be restarted, in what order) without actually doing anything.
-         * @param bool $force Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
+         * @param bool $force Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. Likewise, a missing active manager (MGR_DOWN) only blocks an OSD restart, as only the OSD safety check needs a manager. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
          * @param bool $only_outdated OSDs only: restart only OSDs whose running version differs from the locally-installed ceph-osd binary on their host. Forwarded to each per-node sub-task so the per-host installed version is used (a partial upgrade where one host is on a newer build is handled correctly).
          * @param int $timeout Per-daemon timeout (in seconds) for the up-wait phase. Note: for daemons on remote nodes the same timeout also bounds the remote restart task, so the per-daemon budget can be up to 2x this value. Default sized for slow MDS journal replay or MON paxos settle on busy clusters; bump higher if the cluster routinely takes longer to stabilize after a daemon restart.
          * @return Result
@@ -5587,6 +7353,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         }
         /**
          * Set/Unset multiple Ceph flags at once. Each flag is a top-level optional boolean: passing true sets the flag, false unsets it, omitting it leaves the current state untouched. Runs as a worker task; returns a UPID to follow.
+         * @param bool $noautoscale The PG autoscaler does not change the number of PGs of any pool.
          * @param bool $nobackfill Backfilling of PGs is suspended.
          * @param bool $nodeep_scrub Deep Scrubbing is disabled.
          * @param bool $nodown OSD failure reports are being ignored, such that the monitors will not mark OSDs down.
@@ -5601,9 +7368,10 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function setFlags($nobackfill = null, $nodeep_scrub = null, $nodown = null, $noin = null, $noout = null, $norebalance = null, $norecover = null, $noscrub = null, $notieragent = null, $noup = null, $pause = null)
+        public function setFlags($noautoscale = null, $nobackfill = null, $nodeep_scrub = null, $nodown = null, $noin = null, $noout = null, $norebalance = null, $norecover = null, $noscrub = null, $notieragent = null, $noup = null, $pause = null)
         {
             $params = [
+                'noautoscale' => $noautoscale,
                 'nobackfill' => $nobackfill,
                 'nodeep-scrub' => $nodeep_scrub,
                 'nodown' => $nodown,
@@ -5752,6 +7520,323 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'ttl' => $ttl
             ];
             return $this->client->set("/cluster/ceph/health-mute/{$this->code}", $params);
+        }
+    }
+
+    /**
+     * Class PVEClusterMultipath
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEClusterMultipath
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+        /**
+         * @ignore
+         */
+        private $overrides;
+        /**
+         * Get MultipathClusterOverrides
+         * @return PVEMultipathClusterOverrides
+         */
+        public function getOverrides()
+        {
+            return $this->overrides ?: ($this->overrides = new PVEMultipathClusterOverrides($this->client));
+        }
+        /**
+         * @ignore
+         */
+        private $wwid;
+        /**
+         * Get MultipathClusterWwid
+         * @return PVEMultipathClusterWwid
+         */
+        public function getWwid()
+        {
+            return $this->wwid ?: ($this->wwid = new PVEMultipathClusterWwid($this->client));
+        }
+
+
+        /**
+         * Directory index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/cluster/multipath");
+        }
+    }
+    /**
+     * Class PVEMultipathClusterOverrides
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEMultipathClusterOverrides
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Read the verbatim multipath.conf override sections.
+         * @return Result
+         */
+
+        public function readOverrides()
+        {
+            return $this->client->get("/cluster/multipath/overrides");
+        }
+        /**
+         * Set the verbatim multipath.conf sections for hardware-specific settings: 'devices', 'overrides', 'defaults', 'blacklist' and 'blacklist_exceptions' blocks, for example a 'devices' section with 'device' subsections.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @param string $overrides Verbatim override sections. Omit to clear them.
+         * @return Result
+         */
+
+        public function setOverrides($digest = null, $overrides = null)
+        {
+            $params = [
+                'digest' => $digest,
+                'overrides' => $overrides
+            ];
+            return $this->client->set("/cluster/multipath/overrides", $params);
+        }
+    }
+
+    /**
+     * Class PVEMultipathClusterWwid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEMultipathClusterWwid
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemWwidMultipathClusterWwid
+         * @param wwid
+         * @return PVEItemWwidMultipathClusterWwid
+         */
+        public function get($wwid)
+        {
+            return new PVEItemWwidMultipathClusterWwid($this->client, $wwid);
+        }
+
+        /**
+         * List the explicit multipath entries with their alias and per-LUN settings.
+         * @return Result
+         */
+
+        public function wwidIndex()
+        {
+            return $this->client->get("/cluster/multipath/wwid");
+        }
+        /**
+         * Add an explicit multipath entry for a LUN, with an optional alias, node restriction, and per-LUN settings. For a LUN of an iSCSI storage with multipath enabled, an entry is only needed to set an alias or per-LUN settings. The entry keeps the LUN managed even if the storage's 'managed-multipath' option is disabled.
+         * @param string $wwid The WWID of the LUN to manage via multipath.
+         * @param string $alias The name of the multipath map.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @param string $no_path_retry The action or number of retries when all paths are down.
+         * @param string $nodes The nodes that should assemble the map, or all nodes when unset.
+         * @param int $paths_expected The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+         * @return Result
+         */
+
+        public function addWwid($wwid, $alias = null, $digest = null, $no_path_retry = null, $nodes = null, $paths_expected = null)
+        {
+            $params = [
+                'wwid' => $wwid,
+                'alias' => $alias,
+                'digest' => $digest,
+                'no-path-retry' => $no_path_retry,
+                'nodes' => $nodes,
+                'paths-expected' => $paths_expected
+            ];
+            return $this->client->create("/cluster/multipath/wwid", $params);
+        }
+    }
+    /**
+     * Class PVEItemWwidMultipathClusterWwid
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemWwidMultipathClusterWwid
+    {
+
+        /**
+         * @ignore
+         */
+        private $wwid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $wwid)
+        {
+            $this->client = $client;
+            $this->wwid = $wwid;
+        }
+
+
+
+        /**
+         * Remove an explicit multipath entry without changing node allow-lists.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @return Result
+         */
+
+        public function removeWwid($digest = null)
+        {
+            $params = ['digest' => $digest];
+            return $this->client->delete("/cluster/multipath/wwid/{$this->wwid}", $params);
+        }
+        /**
+         * Read the explicit multipath entry of a WWID, with the digest of the configuration it was read from.
+         * @return Result
+         */
+
+        public function readWwid()
+        {
+            return $this->client->get("/cluster/multipath/wwid/{$this->wwid}");
+        }
+        /**
+         * Update the alias, node restriction, and per-LUN settings of an explicit multipath entry.
+         * @param string $alias The name of the multipath map.
+         * @param string $delete Comma-separated list of settings to unset.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @param string $no_path_retry The action or number of retries when all paths are down.
+         * @param string $nodes The nodes that should assemble the map, or all nodes when unset.
+         * @param int $paths_expected The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+         * @return Result
+         */
+
+        public function updateWwid($alias = null, $delete = null, $digest = null, $no_path_retry = null, $nodes = null, $paths_expected = null)
+        {
+            $params = [
+                'alias' => $alias,
+                'delete' => $delete,
+                'digest' => $digest,
+                'no-path-retry' => $no_path_retry,
+                'nodes' => $nodes,
+                'paths-expected' => $paths_expected
+            ];
+            return $this->client->set("/cluster/multipath/wwid/{$this->wwid}", $params);
+        }
+    }
+
+    /**
+     * Class PVEClusterSan
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEClusterSan
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+        /**
+         * @ignore
+         */
+        private $status;
+        /**
+         * Get SanClusterStatus
+         * @return PVESanClusterStatus
+         */
+        public function getStatus()
+        {
+            return $this->status ?: ($this->status = new PVESanClusterStatus($this->client));
+        }
+
+
+        /**
+         * Directory index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/cluster/san");
+        }
+    }
+    /**
+     * Class PVESanClusterStatus
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVESanClusterStatus
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+
+        /**
+         * Report the SAN status of the nodes, with their initiator names, and the multipath health of each LUN on each node, with as summary the worst known state among the nodes that should see or report the LUN. Nodes whose state is unknown are not counted.
+         * @return Result
+         */
+
+        public function status()
+        {
+            return $this->client->get("/cluster/san/status");
         }
     }
 
@@ -7488,7 +9573,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $subnet The SDN subnet object identifier.
          * @param string $type 
          *   Enum: subnet
-         * @param string $dhcp_dns_server IP address for the DNS server
+         * @param string $dhcp_dns_server DNS server IP address. Must use the same address family as the subnet.
          * @param array $dhcp_range A list of DHCP ranges for this subnet
          * @param string $dnszoneprefix dns domain zone prefix  ex: 'adm' -&gt; &lt;hostname&gt;.adm.mydomain.com
          * @param string $gateway Subnet Gateway: Will be assign on vnet for layer3 zones
@@ -7574,7 +9659,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Update sdn subnet object configuration.
          * @param string $delete A list of settings you want to delete.
-         * @param string $dhcp_dns_server IP address for the DNS server
+         * @param string $dhcp_dns_server DNS server IP address. Must use the same address family as the subnet.
          * @param array $dhcp_range A list of DHCP ranges for this subnet
          * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
          * @param string $dnszoneprefix dns domain zone prefix  ex: 'adm' -&gt; &lt;hostname&gt;.adm.mydomain.com
@@ -7630,53 +9715,53 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Delete IP Mappings in a VNet
          * @param string $ip The IP address to delete
-         * @param string $zone The SDN zone object identifier.
          * @param string $mac Unicast MAC address.
+         * @param string $zone DEPRECATED: value is ignored and parameter will be removed with PVE 10
          * @return Result
          */
 
-        public function ipdelete($ip, $zone, $mac = null)
+        public function ipdelete($ip, $mac = null, $zone = null)
         {
             $params = [
                 'ip' => $ip,
-                'zone' => $zone,
-                'mac' => $mac
+                'mac' => $mac,
+                'zone' => $zone
             ];
             return $this->client->delete("/cluster/sdn/vnets/{$this->vnet}/ips", $params);
         }
         /**
          * Create IP Mapping in a VNet
          * @param string $ip The IP address to associate with the given MAC address
-         * @param string $zone The SDN zone object identifier.
          * @param string $mac Unicast MAC address.
+         * @param string $zone DEPRECATED: value is ignored and parameter will be removed with PVE 10
          * @return Result
          */
 
-        public function ipcreate($ip, $zone, $mac = null)
+        public function ipcreate($ip, $mac = null, $zone = null)
         {
             $params = [
                 'ip' => $ip,
-                'zone' => $zone,
-                'mac' => $mac
+                'mac' => $mac,
+                'zone' => $zone
             ];
             return $this->client->create("/cluster/sdn/vnets/{$this->vnet}/ips", $params);
         }
         /**
          * Update IP Mapping in a VNet
          * @param string $ip The IP address to associate with the given MAC address
-         * @param string $zone The SDN zone object identifier.
          * @param string $mac Unicast MAC address.
          * @param int $vmid The (unique) ID of the VM.
+         * @param string $zone DEPRECATED: value is ignored and parameter will be removed with PVE 10
          * @return Result
          */
 
-        public function ipupdate($ip, $zone, $mac = null, $vmid = null)
+        public function ipupdate($ip, $mac = null, $vmid = null, $zone = null)
         {
             $params = [
                 'ip' => $ip,
-                'zone' => $zone,
                 'mac' => $mac,
-                'vmid' => $vmid
+                'vmid' => $vmid,
+                'zone' => $zone
             ];
             return $this->client->set("/cluster/sdn/vnets/{$this->vnet}/ips", $params);
         }
@@ -7740,6 +9825,8 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $bridge The bridge for which VLANs should be managed.
          * @param bool $bridge_disable_mac_learning Disable auto mac learning.
          * @param string $controller Controller for this zone.
+         * @param int $ct_zone Conntrack zone of the dedicated VRF, assigned automatically.
+         * @param bool $dedicated_vrf Create a dedicated VRF for the zone.
          * @param string $dhcp Type of the DHCP backend for this zone
          *   Enum: dnsmasq
          * @param bool $disable_arp_nd_suppression Suppress IPv4 ARP &amp;&amp; IPv6 Neighbour Discovery messages.
@@ -7757,6 +9844,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $nodes List of cluster node names.
          * @param string $peers Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
          * @param string $reversedns reverse dns api server
+         * @param array $route Static routes of a simple zone, installed in its dedicated VRF, which they require.
          * @param string $rt_import List of Route Targets that should be imported into the VRF of the zone.
          * @param array $secondary_controllers Additional controllers.
          * @param int $tag Service-VLAN Tag (outer VLAN)
@@ -7767,7 +9855,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function create($type, $zone, $advertise_subnets = null, $bridge = null, $bridge_disable_mac_learning = null, $controller = null, $dhcp = null, $disable_arp_nd_suppression = null, $dns = null, $dnszone = null, $dp_id = null, $exitnodes = null, $exitnodes_local_routing = null, $exitnodes_primary = null, $fabric = null, $ipam = null, $lock_token = null, $mac = null, $mtu = null, $nodes = null, $peers = null, $reversedns = null, $rt_import = null, $secondary_controllers = null, $tag = null, $vlan_protocol = null, $vrf_vxlan = null, $vxlan_port = null)
+        public function create($type, $zone, $advertise_subnets = null, $bridge = null, $bridge_disable_mac_learning = null, $controller = null, $ct_zone = null, $dedicated_vrf = null, $dhcp = null, $disable_arp_nd_suppression = null, $dns = null, $dnszone = null, $dp_id = null, $exitnodes = null, $exitnodes_local_routing = null, $exitnodes_primary = null, $fabric = null, $ipam = null, $lock_token = null, $mac = null, $mtu = null, $nodes = null, $peers = null, $reversedns = null, $route = null, $rt_import = null, $secondary_controllers = null, $tag = null, $vlan_protocol = null, $vrf_vxlan = null, $vxlan_port = null)
         {
             $params = [
                 'type' => $type,
@@ -7776,6 +9864,8 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'bridge' => $bridge,
                 'bridge-disable-mac-learning' => $bridge_disable_mac_learning,
                 'controller' => $controller,
+                'ct-zone' => $ct_zone,
+                'dedicated-vrf' => $dedicated_vrf,
                 'dhcp' => $dhcp,
                 'disable-arp-nd-suppression' => $disable_arp_nd_suppression,
                 'dns' => $dns,
@@ -7792,6 +9882,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'nodes' => $nodes,
                 'peers' => $peers,
                 'reversedns' => $reversedns,
+                'route' => $route,
                 'rt-import' => $rt_import,
                 'secondary-controllers' => $secondary_controllers,
                 'tag' => $tag,
@@ -7861,6 +9952,8 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $bridge The bridge for which VLANs should be managed.
          * @param bool $bridge_disable_mac_learning Disable auto mac learning.
          * @param string $controller Controller for this zone.
+         * @param int $ct_zone Conntrack zone of the dedicated VRF, assigned automatically.
+         * @param bool $dedicated_vrf Create a dedicated VRF for the zone.
          * @param string $delete A list of settings you want to delete.
          * @param string $dhcp Type of the DHCP backend for this zone
          *   Enum: dnsmasq
@@ -7880,6 +9973,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $nodes List of cluster node names.
          * @param string $peers Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
          * @param string $reversedns reverse dns api server
+         * @param array $route Static routes of a simple zone, installed in its dedicated VRF, which they require.
          * @param string $rt_import List of Route Targets that should be imported into the VRF of the zone.
          * @param array $secondary_controllers Additional controllers.
          * @param int $tag Service-VLAN Tag (outer VLAN)
@@ -7890,13 +9984,15 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function update($advertise_subnets = null, $bridge = null, $bridge_disable_mac_learning = null, $controller = null, $delete = null, $dhcp = null, $digest = null, $disable_arp_nd_suppression = null, $dns = null, $dnszone = null, $dp_id = null, $exitnodes = null, $exitnodes_local_routing = null, $exitnodes_primary = null, $fabric = null, $ipam = null, $lock_token = null, $mac = null, $mtu = null, $nodes = null, $peers = null, $reversedns = null, $rt_import = null, $secondary_controllers = null, $tag = null, $vlan_protocol = null, $vrf_vxlan = null, $vxlan_port = null)
+        public function update($advertise_subnets = null, $bridge = null, $bridge_disable_mac_learning = null, $controller = null, $ct_zone = null, $dedicated_vrf = null, $delete = null, $dhcp = null, $digest = null, $disable_arp_nd_suppression = null, $dns = null, $dnszone = null, $dp_id = null, $exitnodes = null, $exitnodes_local_routing = null, $exitnodes_primary = null, $fabric = null, $ipam = null, $lock_token = null, $mac = null, $mtu = null, $nodes = null, $peers = null, $reversedns = null, $route = null, $rt_import = null, $secondary_controllers = null, $tag = null, $vlan_protocol = null, $vrf_vxlan = null, $vxlan_port = null)
         {
             $params = [
                 'advertise-subnets' => $advertise_subnets,
                 'bridge' => $bridge,
                 'bridge-disable-mac-learning' => $bridge_disable_mac_learning,
                 'controller' => $controller,
+                'ct-zone' => $ct_zone,
+                'dedicated-vrf' => $dedicated_vrf,
                 'delete' => $delete,
                 'dhcp' => $dhcp,
                 'digest' => $digest,
@@ -7915,6 +10011,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'nodes' => $nodes,
                 'peers' => $peers,
                 'reversedns' => $reversedns,
+                'route' => $route,
                 'rt-import' => $rt_import,
                 'secondary-controllers' => $secondary_controllers,
                 'tag' => $tag,
@@ -8604,10 +10701,11 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $lock_token the token for unlocking the global SDN configuration
          * @param float $persistent_keepalive A seconds interval, between 1 and 65535 inclusive, of how often to send an authenticated empty packet to the peer for the purpose of keeping a stateful firewall or NAT mapping valid persistently. For example, if the interface very rarely sends traffic, but it might at anytime receive traffic from another node, and it is behind NAT, the interface might benefit from having a persistent keepalive interval of 25 seconds. If unset or set to 0, it is turned off
          * @param string $route_filter A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+         * @param string $zone Simple zone whose VRF contains this fabric.
          * @return Result
          */
 
-        public function addFabric($id, $protocol, $redistribute, $area = null, $csnp_interval = null, $digest = null, $hello_interval = null, $ip6_prefix = null, $ip_prefix = null, $lock_token = null, $persistent_keepalive = null, $route_filter = null)
+        public function addFabric($id, $protocol, $redistribute, $area = null, $csnp_interval = null, $digest = null, $hello_interval = null, $ip6_prefix = null, $ip_prefix = null, $lock_token = null, $persistent_keepalive = null, $route_filter = null, $zone = null)
         {
             $params = [
                 'id' => $id,
@@ -8621,7 +10719,8 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'ip_prefix' => $ip_prefix,
                 'lock-token' => $lock_token,
                 'persistent_keepalive' => $persistent_keepalive,
-                'route_filter' => $route_filter
+                'route_filter' => $route_filter,
+                'zone' => $zone
             ];
             return $this->client->create("/cluster/sdn/fabrics/fabric", $params);
         }
@@ -8686,10 +10785,11 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $lock_token the token for unlocking the global SDN configuration
          * @param float $persistent_keepalive A seconds interval, between 1 and 65535 inclusive, of how often to send an authenticated empty packet to the peer for the purpose of keeping a stateful firewall or NAT mapping valid persistently. For example, if the interface very rarely sends traffic, but it might at anytime receive traffic from another node, and it is behind NAT, the interface might benefit from having a persistent keepalive interval of 25 seconds. If unset or set to 0, it is turned off
          * @param string $route_filter A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+         * @param string $zone Simple zone whose VRF contains this fabric.
          * @return Result
          */
 
-        public function updateFabric($delete, $protocol, $redistribute, $area = null, $csnp_interval = null, $digest = null, $hello_interval = null, $ip6_prefix = null, $ip_prefix = null, $lock_token = null, $persistent_keepalive = null, $route_filter = null)
+        public function updateFabric($delete, $protocol, $redistribute, $area = null, $csnp_interval = null, $digest = null, $hello_interval = null, $ip6_prefix = null, $ip_prefix = null, $lock_token = null, $persistent_keepalive = null, $route_filter = null, $zone = null)
         {
             $params = [
                 'delete' => $delete,
@@ -8703,7 +10803,8 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'ip_prefix' => $ip_prefix,
                 'lock-token' => $lock_token,
                 'persistent_keepalive' => $persistent_keepalive,
-                'route_filter' => $route_filter
+                'route_filter' => $route_filter,
+                'zone' => $zone
             ];
             return $this->client->set("/cluster/sdn/fabrics/fabric/{$this->id}", $params);
         }
@@ -9833,7 +11934,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Set datacenter options.
          * @param string $bwlimit Set I/O bandwidth limit for various operations (in KiB/s).
-         * @param string $consent_text Consent text that is displayed before logging in.
+         * @param string $consent_text Consent text that is displayed before logging in. Needs to be base64 encoded.
          * @param string $console Select the default Console viewer. You can either use the builtin java applet (VNC; deprecated and maps to html5), an external virt-viewer comtatible application (SPICE), an HTML5 based vnc viewer (noVNC), or an HTML5 based console client (xtermjs). If the selected viewer is not available (e.g. SPICE not activated for the VM), the fallback is noVNC.
          *   Enum: applet,vv,html5,xtermjs
          * @param string $crs Cluster resource scheduling settings.
@@ -9858,13 +11959,14 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $registered_tags A list of tags that require a `Sys.Modify` on '/' to set and delete. Tags set here that are also in 'user-tag-access' also require `Sys.Modify`.
          * @param string $replication For cluster wide replication settings.
          * @param string $tag_style Tag style options.
+         * @param string $token_policy Cluster-wide policy for creating and updating API tokens, for example to enforce an expiration date or privilege separation.
          * @param string $u2f u2f
          * @param string $user_tag_access Privilege options for user-settable tags
          * @param string $webauthn webauthn configuration
          * @return Result
          */
 
-        public function setOptions($bwlimit = null, $consent_text = null, $console = null, $crs = null, $delete = null, $description = null, $email_from = null, $fencing = null, $ha = null, $http_proxy = null, $keyboard = null, $language = null, $location = null, $mac_prefix = null, $max_workers = null, $migration = null, $migration_unsecure = null, $next_id = null, $notify = null, $registered_tags = null, $replication = null, $tag_style = null, $u2f = null, $user_tag_access = null, $webauthn = null)
+        public function setOptions($bwlimit = null, $consent_text = null, $console = null, $crs = null, $delete = null, $description = null, $email_from = null, $fencing = null, $ha = null, $http_proxy = null, $keyboard = null, $language = null, $location = null, $mac_prefix = null, $max_workers = null, $migration = null, $migration_unsecure = null, $next_id = null, $notify = null, $registered_tags = null, $replication = null, $tag_style = null, $token_policy = null, $u2f = null, $user_tag_access = null, $webauthn = null)
         {
             $params = [
                 'bwlimit' => $bwlimit,
@@ -9889,6 +11991,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'registered-tags' => $registered_tags,
                 'replication' => $replication,
                 'tag-style' => $tag_style,
+                'token-policy' => $token_policy,
                 'u2f' => $u2f,
                 'user-tag-access' => $user_tag_access,
                 'webauthn' => $webauthn
@@ -10154,6 +12257,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $san;
+        /**
+         * Get NodeNodesSan
+         * @return PVENodeNodesSan
+         */
+        public function getSan()
+        {
+            return $this->san ?: ($this->san = new PVENodeNodesSan($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
         private $capabilities;
         /**
          * Get NodeNodesCapabilities
@@ -10258,6 +12373,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function getSdn()
         {
             return $this->sdn ?: ($this->sdn = new PVENodeNodesSdn($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $accessLog;
+        /**
+         * Get NodeNodesAccessLog
+         * @return PVENodeNodesAccessLog
+         */
+        public function getAccessLog()
+        {
+            return $this->accessLog ?: ($this->accessLog = new PVENodeNodesAccessLog($this->client, $this->node));
         }
         /**
          * @ignore
@@ -10547,6 +12674,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         {
             return $this->hosts ?: ($this->hosts = new PVENodeNodesHosts($this->client, $this->node));
         }
+        /**
+         * @ignore
+         */
+        private $maintenance;
+        /**
+         * Get NodeNodesMaintenance
+         * @return PVENodeNodesMaintenance
+         */
+        public function getMaintenance()
+        {
+            return $this->maintenance ?: ($this->maintenance = new PVENodeNodesMaintenance($this->client, $this->node));
+        }
 
 
         /**
@@ -10612,6 +12751,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $acpi Enable/disable ACPI.
          * @param string $affinity List of host cores used to execute guest processes, for example: 0,5,8-11
          * @param string $agent Enable/disable communication with the QEMU Guest Agent and its properties.
+         * @param bool $allow_identity_mismatch Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind.
          * @param bool $allow_ksm Allow memory pages of this guest to be merged via KSM (Kernel Samepage Merging).
          * @param string $amd_sev Secure Encrypted Virtualization (SEV) features by AMD CPUs
          * @param string $arch Virtual processor architecture. Defaults to the host architecture.
@@ -10659,7 +12799,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $live_restore Start the VM immediately while importing or restoring in the background.
          * @param bool $localtime Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
          * @param string $lock Lock/unlock the VM.
-         *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+         *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
          * @param string $machine Specify the QEMU machine.
          * @param string $memory Memory properties.
          * @param float $migrate_downtime Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -10698,7 +12838,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $tdf Enable/disable time drift fix.
          * @param bool $template Enable/disable Template.
          * @param string $tpmstate0 Configure a Disk for storing TPM state. The format is fixed to 'raw'. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume. Note that SIZE_IN_GiB is ignored here and 4 MiB will be used instead. Use STORAGE_ID:0 and the 'import-from' parameter to import from an existing volume.
-         * @param bool $unique Assign a unique random ethernet address.
+         * @param bool $unique Assign a unique random ethernet address and do not adopt the guest uid of the backup.
          * @param array $unusedN Reference to unused volumes. This is used internally, and should not be modified manually.
          * @param array $usbN Configure an USB device (n is 0 to 4, for machine version &gt;= 7.1 and ostype l26 or windows &gt; 7, n can be up to 14).
          * @param int $vcpus Number of hotplugged vcpus.
@@ -10711,13 +12851,14 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function createVm($vmid, $acpi = null, $affinity = null, $agent = null, $allow_ksm = null, $amd_sev = null, $arch = null, $archive = null, $args = null, $audio0 = null, $autostart = null, $balloon = null, $bios = null, $boot = null, $bootdisk = null, $bwlimit = null, $cdrom = null, $cicustom = null, $cipassword = null, $citype = null, $ciupgrade = null, $ciuser = null, $cores = null, $cpu = null, $cpulimit = null, $cpuunits = null, $description = null, $efidisk0 = null, $force = null, $freeze = null, $ha_managed = null, $hookscript = null, $hostpciN = null, $hotplug = null, $hugepages = null, $ideN = null, $import_working_storage = null, $intel_tdx = null, $ipconfigN = null, $ivshmem = null, $keephugepages = null, $keyboard = null, $kvm = null, $live_restore = null, $localtime = null, $lock = null, $machine = null, $memory = null, $migrate_downtime = null, $migrate_speed = null, $name = null, $nameserver = null, $netN = null, $numa = null, $numaN = null, $onboot = null, $ostype = null, $parallelN = null, $pool = null, $protection = null, $reboot = null, $rng0 = null, $sataN = null, $scsiN = null, $scsihw = null, $searchdomain = null, $serialN = null, $shares = null, $smbios1 = null, $smp = null, $sockets = null, $spice_enhancements = null, $sshkeys = null, $start = null, $startdate = null, $startup = null, $storage = null, $tablet = null, $tags = null, $tdf = null, $template = null, $tpmstate0 = null, $unique = null, $unusedN = null, $usbN = null, $vcpus = null, $vga = null, $virtioN = null, $virtiofsN = null, $vmgenid = null, $vmstatestorage = null, $watchdog = null)
+        public function createVm($vmid, $acpi = null, $affinity = null, $agent = null, $allow_identity_mismatch = null, $allow_ksm = null, $amd_sev = null, $arch = null, $archive = null, $args = null, $audio0 = null, $autostart = null, $balloon = null, $bios = null, $boot = null, $bootdisk = null, $bwlimit = null, $cdrom = null, $cicustom = null, $cipassword = null, $citype = null, $ciupgrade = null, $ciuser = null, $cores = null, $cpu = null, $cpulimit = null, $cpuunits = null, $description = null, $efidisk0 = null, $force = null, $freeze = null, $ha_managed = null, $hookscript = null, $hostpciN = null, $hotplug = null, $hugepages = null, $ideN = null, $import_working_storage = null, $intel_tdx = null, $ipconfigN = null, $ivshmem = null, $keephugepages = null, $keyboard = null, $kvm = null, $live_restore = null, $localtime = null, $lock = null, $machine = null, $memory = null, $migrate_downtime = null, $migrate_speed = null, $name = null, $nameserver = null, $netN = null, $numa = null, $numaN = null, $onboot = null, $ostype = null, $parallelN = null, $pool = null, $protection = null, $reboot = null, $rng0 = null, $sataN = null, $scsiN = null, $scsihw = null, $searchdomain = null, $serialN = null, $shares = null, $smbios1 = null, $smp = null, $sockets = null, $spice_enhancements = null, $sshkeys = null, $start = null, $startdate = null, $startup = null, $storage = null, $tablet = null, $tags = null, $tdf = null, $template = null, $tpmstate0 = null, $unique = null, $unusedN = null, $usbN = null, $vcpus = null, $vga = null, $virtioN = null, $virtiofsN = null, $vmgenid = null, $vmstatestorage = null, $watchdog = null)
         {
             $params = [
                 'vmid' => $vmid,
                 'acpi' => $acpi,
                 'affinity' => $affinity,
                 'agent' => $agent,
+                'allow-identity-mismatch' => $allow_identity_mismatch,
                 'allow-ksm' => $allow_ksm,
                 'amd-sev' => $amd_sev,
                 'arch' => $arch,
@@ -11635,7 +13776,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function updateAlias($cidr, $comment = null, $digest = null, $rename = null)
+        public function updateAlias($cidr = null, $comment = null, $digest = null, $rename = null)
         {
             $params = [
                 'cidr' => $cidr,
@@ -12154,6 +14295,42 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $getCpustats;
+        /**
+         * Get AgentVmidQemuNodeNodesGetCpustats
+         * @return PVEAgentVmidQemuNodeNodesGetCpustats
+         */
+        public function getGetCpustats()
+        {
+            return $this->getCpustats ?: ($this->getCpustats = new PVEAgentVmidQemuNodeNodesGetCpustats($this->client, $this->node, $this->vmid));
+        }
+        /**
+         * @ignore
+         */
+        private $getDisks;
+        /**
+         * Get AgentVmidQemuNodeNodesGetDisks
+         * @return PVEAgentVmidQemuNodeNodesGetDisks
+         */
+        public function getGetDisks()
+        {
+            return $this->getDisks ?: ($this->getDisks = new PVEAgentVmidQemuNodeNodesGetDisks($this->client, $this->node, $this->vmid));
+        }
+        /**
+         * @ignore
+         */
+        private $getDiskstats;
+        /**
+         * Get AgentVmidQemuNodeNodesGetDiskstats
+         * @return PVEAgentVmidQemuNodeNodesGetDiskstats
+         */
+        public function getGetDiskstats()
+        {
+            return $this->getDiskstats ?: ($this->getDiskstats = new PVEAgentVmidQemuNodeNodesGetDiskstats($this->client, $this->node, $this->vmid));
+        }
+        /**
+         * @ignore
+         */
         private $getFsinfo;
         /**
          * Get AgentVmidQemuNodeNodesGetFsinfo
@@ -12174,6 +14351,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function getGetHostName()
         {
             return $this->getHostName ?: ($this->getHostName = new PVEAgentVmidQemuNodeNodesGetHostName($this->client, $this->node, $this->vmid));
+        }
+        /**
+         * @ignore
+         */
+        private $getLoad;
+        /**
+         * Get AgentVmidQemuNodeNodesGetLoad
+         * @return PVEAgentVmidQemuNodeNodesGetLoad
+         */
+        public function getGetLoad()
+        {
+            return $this->getLoad ?: ($this->getLoad = new PVEAgentVmidQemuNodeNodesGetLoad($this->client, $this->node, $this->vmid));
         }
         /**
          * @ignore
@@ -12417,7 +14606,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Execute QEMU Guest Agent commands.
          * @param string $command The QGA command.
-         *   Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-fsinfo,get-host-name,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
+         *   Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-cpustats,get-disks,get-diskstats,get-fsinfo,get-host-name,get-load,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
          * @return Result
          */
 
@@ -12604,6 +14793,138 @@ namespace Corsinvest\ProxmoxVE\Api {
     }
 
     /**
+     * Class PVEAgentVmidQemuNodeNodesGetCpustats
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAgentVmidQemuNodeNodesGetCpustats
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+
+        /**
+         * @ignore
+         */
+        private $vmid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node, $vmid)
+        {
+            $this->client = $client;
+            $this->node = $node;
+            $this->vmid = $vmid;
+        }
+
+
+
+        /**
+         * Execute get-cpustats.
+         * @return Result
+         */
+
+        public function getCpustats()
+        {
+            return $this->client->get("/nodes/{$this->node}/qemu/{$this->vmid}/agent/get-cpustats");
+        }
+    }
+
+    /**
+     * Class PVEAgentVmidQemuNodeNodesGetDisks
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAgentVmidQemuNodeNodesGetDisks
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+
+        /**
+         * @ignore
+         */
+        private $vmid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node, $vmid)
+        {
+            $this->client = $client;
+            $this->node = $node;
+            $this->vmid = $vmid;
+        }
+
+
+
+        /**
+         * Execute get-disks.
+         * @return Result
+         */
+
+        public function getDisks()
+        {
+            return $this->client->get("/nodes/{$this->node}/qemu/{$this->vmid}/agent/get-disks");
+        }
+    }
+
+    /**
+     * Class PVEAgentVmidQemuNodeNodesGetDiskstats
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAgentVmidQemuNodeNodesGetDiskstats
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+
+        /**
+         * @ignore
+         */
+        private $vmid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node, $vmid)
+        {
+            $this->client = $client;
+            $this->node = $node;
+            $this->vmid = $vmid;
+        }
+
+
+
+        /**
+         * Execute get-diskstats.
+         * @return Result
+         */
+
+        public function getDiskstats()
+        {
+            return $this->client->get("/nodes/{$this->node}/qemu/{$this->vmid}/agent/get-diskstats");
+        }
+    }
+
+    /**
      * Class PVEAgentVmidQemuNodeNodesGetFsinfo
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
@@ -12688,6 +15009,50 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function getHostName()
         {
             return $this->client->get("/nodes/{$this->node}/qemu/{$this->vmid}/agent/get-host-name");
+        }
+    }
+
+    /**
+     * Class PVEAgentVmidQemuNodeNodesGetLoad
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAgentVmidQemuNodeNodesGetLoad
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+
+        /**
+         * @ignore
+         */
+        private $vmid;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node, $vmid)
+        {
+            $this->client = $client;
+            $this->node = $node;
+            $this->vmid = $vmid;
+        }
+
+
+
+        /**
+         * Execute get-load.
+         * @return Result
+         */
+
+        public function getLoad()
+        {
+            return $this->client->get("/nodes/{$this->node}/qemu/{$this->vmid}/agent/get-load");
         }
     }
 
@@ -13766,7 +16131,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $kvm Enable/disable KVM hardware virtualization.
          * @param bool $localtime Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
          * @param string $lock Lock/unlock the VM.
-         *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+         *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
          * @param string $machine Specify the QEMU machine.
          * @param string $memory Memory properties.
          * @param float $migrate_downtime Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -13959,7 +16324,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $kvm Enable/disable KVM hardware virtualization.
          * @param bool $localtime Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
          * @param string $lock Lock/unlock the VM.
-         *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+         *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
          * @param string $machine Specify the QEMU machine.
          * @param string $memory Memory properties.
          * @param float $migrate_downtime Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -14728,13 +17093,14 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $nets_host_mtu Used for migration compat. List of VirtIO network devices and their effective host_mtu setting according to the QEMU object model on the source side of the migration. A value of 0 means that the host_mtu parameter is to be avoided for the corresponding device.
          * @param bool $skiplock Ignore locks - only root is allowed to use this option.
          * @param string $stateuri Some command save/restore state from this location.
+         * @param bool $sync_time_on_resume Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this start only. Controls whether the guest's clock is synchronized when starting a hibernated VM. No effect on a regular start.
          * @param string $targetstorage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
          * @param int $timeout Wait maximal timeout seconds.
          * @param bool $with_conntrack_state Whether to migrate conntrack entries for running VMs.
          * @return Result
          */
 
-        public function vmStart($force_cpu = null, $machine = null, $migratedfrom = null, $migration_network = null, $migration_type = null, $nets_host_mtu = null, $skiplock = null, $stateuri = null, $targetstorage = null, $timeout = null, $with_conntrack_state = null)
+        public function vmStart($force_cpu = null, $machine = null, $migratedfrom = null, $migration_network = null, $migration_type = null, $nets_host_mtu = null, $skiplock = null, $stateuri = null, $sync_time_on_resume = null, $targetstorage = null, $timeout = null, $with_conntrack_state = null)
         {
             $params = [
                 'force-cpu' => $force_cpu,
@@ -14745,6 +17111,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'nets-host-mtu' => $nets_host_mtu,
                 'skiplock' => $skiplock,
                 'stateuri' => $stateuri,
+                'sync-time-on-resume' => $sync_time_on_resume,
                 'targetstorage' => $targetstorage,
                 'timeout' => $timeout,
                 'with-conntrack-state' => $with_conntrack_state
@@ -15044,14 +17411,16 @@ namespace Corsinvest\ProxmoxVE\Api {
          * Resume virtual machine.
          * @param bool $nocheck Do not check whether the VM is running, used internally during migration. Only root may use this option.
          * @param bool $skiplock Ignore locks - only root is allowed to use this option.
+         * @param bool $sync_time_on_resume Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this resume only. Controls whether the guest's clock is synchronized after resuming the VM.
          * @return Result
          */
 
-        public function vmResume($nocheck = null, $skiplock = null)
+        public function vmResume($nocheck = null, $skiplock = null, $sync_time_on_resume = null)
         {
             $params = [
                 'nocheck' => $nocheck,
-                'skiplock' => $skiplock
+                'skiplock' => $skiplock,
+                'sync-time-on-resume' => $sync_time_on_resume
             ];
             return $this->client->create("/nodes/{$this->node}/qemu/{$this->vmid}/status/resume", $params);
         }
@@ -15345,13 +17714,14 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $migration_type Migration traffic is encrypted using an SSH tunnel by default. On secure, completely private networks this can be disabled to increase performance.
          *   Enum: secure,insecure
          * @param bool $online Use online/live migration if VM is running. Ignored if VM is stopped.
+         * @param bool $skip_config_check For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped configuration options if the target is too old to parse them.
          * @param string $targetstorage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
          * @param bool $with_conntrack_state Whether to migrate conntrack entries for running VMs.
          * @param bool $with_local_disks Enable live storage migration for local disk
          * @return Result
          */
 
-        public function migrateVm($target, $bwlimit = null, $force = null, $migration_network = null, $migration_type = null, $online = null, $targetstorage = null, $with_conntrack_state = null, $with_local_disks = null)
+        public function migrateVm($target, $bwlimit = null, $force = null, $migration_network = null, $migration_type = null, $online = null, $skip_config_check = null, $targetstorage = null, $with_conntrack_state = null, $with_local_disks = null)
         {
             $params = [
                 'target' => $target,
@@ -15360,6 +17730,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'migration_network' => $migration_network,
                 'migration_type' => $migration_type,
                 'online' => $online,
+                'skip-config-check' => $skip_config_check,
                 'targetstorage' => $targetstorage,
                 'with-conntrack-state' => $with_conntrack_state,
                 'with-local-disks' => $with_local_disks
@@ -15406,6 +17777,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $target_bridge Mapping from source to target bridges. Providing only a single bridge ID maps all source bridges to that bridge. Providing the special value '1' will map each source bridge to itself.
          * @param string $target_endpoint Remote target endpoint
          * @param string $target_storage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
+         * @param bool $allow_new_uid Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
          * @param int $bwlimit Override I/O bandwidth limit (in KiB/s).
          * @param bool $delete Delete the original VM and related data after successful migration. By default the original VM is kept on the source cluster in a stopped state.
          * @param bool $online Use online/live migration if VM is running. Ignored if VM is stopped.
@@ -15413,12 +17785,13 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function remoteMigrateVm($target_bridge, $target_endpoint, $target_storage, $bwlimit = null, $delete = null, $online = null, $target_vmid = null)
+        public function remoteMigrateVm($target_bridge, $target_endpoint, $target_storage, $allow_new_uid = null, $bwlimit = null, $delete = null, $online = null, $target_vmid = null)
         {
             $params = [
                 'target-bridge' => $target_bridge,
                 'target-endpoint' => $target_endpoint,
                 'target-storage' => $target_storage,
+                'allow-new-uid' => $allow_new_uid,
                 'bwlimit' => $bwlimit,
                 'delete' => $delete,
                 'online' => $online,
@@ -15785,12 +18158,16 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Rollback VM state to specified snapshot.
          * @param bool $start Whether the VM should get started after rolling back successfully. (Note: VMs will be automatically started if the snapshot includes RAM.)
+         * @param bool $sync_time_on_resume Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this rollback only. Controls whether the guest's clock is synchronized after the RAM state is restored.
          * @return Result
          */
 
-        public function rollback($start = null)
+        public function rollback($start = null, $sync_time_on_resume = null)
         {
-            $params = ['start' => $start];
+            $params = [
+                'start' => $start,
+                'sync-time-on-resume' => $sync_time_on_resume
+            ];
             return $this->client->create("/nodes/{$this->node}/qemu/{$this->vmid}/snapshot/{$this->snapname}/rollback", $params);
         }
     }
@@ -16038,6 +18415,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * Create or restore a container.
          * @param string $ostemplate The OS template or backup file.
          * @param int $vmid The (unique) ID of the VM.
+         * @param bool $allow_identity_mismatch Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind. A restore from standard input over a container that has a uid always needs this option, as the backup cannot be checked beforehand.
          * @param string $arch OS architecture type.
          *   Enum: amd64,i386,arm64,armhf,riscv32,riscv64
          * @param float $bwlimit Override I/O bandwidth limit (in KiB/s).
@@ -16062,7 +18440,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          *   Enum: backup,create,destroyed,disk,fstrim,migrate,mounted,rollback,snapshot,snapshot-delete
          * @param int $memory Amount of RAM for the container in MB.
          * @param array $mpN Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
-         * @param string $nameserver Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+         * @param string $nameserver Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
          * @param array $netN Specifies network interfaces for the container.
          * @param bool $onboot Specifies whether a container will be started during system bootup.
          * @param string $ostype OS type. This is used to setup configuration inside the container, and corresponds to lxc setup scripts in /usr/share/lxc/config/&lt;ostype&gt;.common.conf. Value 'unmanaged' can be used to skip and OS specific setup.
@@ -16082,17 +18460,18 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $template Enable/disable Template.
          * @param string $timezone Time zone to use in the container. If option isn't set, then nothing will be done. Can be set to 'host' to match the host time zone, or an arbitrary time zone option from /usr/share/zoneinfo/zone.tab
          * @param int $tty Specify the number of tty available to the container
-         * @param bool $unique Assign a unique random ethernet address.
+         * @param bool $unique Assign a unique random ethernet address and do not adopt the guest uid of the backup.
          * @param bool $unprivileged Makes the container run as unprivileged user. For creation, the default is 1. For restore, the default is the value from the backup. (Should not be modified manually.)
          * @param array $unusedN Reference to unused volumes. This is used internally, and should not be modified manually.
          * @return Result
          */
 
-        public function createVm($ostemplate, $vmid, $arch = null, $bwlimit = null, $cmode = null, $console = null, $cores = null, $cpulimit = null, $cpuunits = null, $debug = null, $description = null, $devN = null, $entrypoint = null, $env = null, $features = null, $force = null, $ha_managed = null, $hookscript = null, $hostname = null, $ignore_unpack_errors = null, $lock = null, $memory = null, $mpN = null, $nameserver = null, $netN = null, $onboot = null, $ostype = null, $password = null, $pool = null, $protection = null, $restore = null, $rootfs = null, $searchdomain = null, $ssh_public_keys = null, $start = null, $startup = null, $storage = null, $swap = null, $tags = null, $template = null, $timezone = null, $tty = null, $unique = null, $unprivileged = null, $unusedN = null)
+        public function createVm($ostemplate, $vmid, $allow_identity_mismatch = null, $arch = null, $bwlimit = null, $cmode = null, $console = null, $cores = null, $cpulimit = null, $cpuunits = null, $debug = null, $description = null, $devN = null, $entrypoint = null, $env = null, $features = null, $force = null, $ha_managed = null, $hookscript = null, $hostname = null, $ignore_unpack_errors = null, $lock = null, $memory = null, $mpN = null, $nameserver = null, $netN = null, $onboot = null, $ostype = null, $password = null, $pool = null, $protection = null, $restore = null, $rootfs = null, $searchdomain = null, $ssh_public_keys = null, $start = null, $startup = null, $storage = null, $swap = null, $tags = null, $template = null, $timezone = null, $tty = null, $unique = null, $unprivileged = null, $unusedN = null)
         {
             $params = [
                 'ostemplate' => $ostemplate,
                 'vmid' => $vmid,
+                'allow-identity-mismatch' => $allow_identity_mismatch,
                 'arch' => $arch,
                 'bwlimit' => $bwlimit,
                 'cmode' => $cmode,
@@ -16524,7 +18903,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          *   Enum: backup,create,destroyed,disk,fstrim,migrate,mounted,rollback,snapshot,snapshot-delete
          * @param int $memory Amount of RAM for the container in MB.
          * @param array $mpN Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
-         * @param string $nameserver Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+         * @param string $nameserver Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
          * @param array $netN Specifies network interfaces for the container.
          * @param bool $onboot Specifies whether a container will be started during system bootup.
          * @param string $ostype OS type. This is used to setup configuration inside the container, and corresponds to lxc setup scripts in /usr/share/lxc/config/&lt;ostype&gt;.common.conf. Value 'unmanaged' can be used to skip and OS specific setup.
@@ -17759,7 +20138,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function updateAlias($cidr, $comment = null, $digest = null, $rename = null)
+        public function updateAlias($cidr = null, $comment = null, $digest = null, $rename = null)
         {
             $params = [
                 'cidr' => $cidr,
@@ -18532,6 +20911,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $target_bridge Mapping from source to target bridges. Providing only a single bridge ID maps all source bridges to that bridge. Providing the special value '1' will map each source bridge to itself.
          * @param string $target_endpoint Remote target endpoint
          * @param string $target_storage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
+         * @param bool $allow_new_uid Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
          * @param float $bwlimit Override I/O bandwidth limit (in KiB/s).
          * @param bool $delete Delete the original CT and related data after successful migration. By default the original CT is kept on the source cluster in a stopped state.
          * @param bool $online Use online/live migration.
@@ -18541,12 +20921,13 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @return Result
          */
 
-        public function remoteMigrateVm($target_bridge, $target_endpoint, $target_storage, $bwlimit = null, $delete = null, $online = null, $restart = null, $target_vmid = null, $timeout = null)
+        public function remoteMigrateVm($target_bridge, $target_endpoint, $target_storage, $allow_new_uid = null, $bwlimit = null, $delete = null, $online = null, $restart = null, $target_vmid = null, $timeout = null)
         {
             $params = [
                 'target-bridge' => $target_bridge,
                 'target-endpoint' => $target_endpoint,
                 'target-storage' => $target_storage,
+                'allow-new-uid' => $allow_new_uid,
                 'bwlimit' => $bwlimit,
                 'delete' => $delete,
                 'online' => $online,
@@ -18608,18 +20989,20 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param float $bwlimit Override I/O bandwidth limit (in KiB/s).
          * @param bool $online Use online/live migration.
          * @param bool $restart Use restart migration
+         * @param bool $skip_config_check For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
          * @param string $target_storage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
          * @param int $timeout Timeout in seconds for shutdown for restart migration
          * @return Result
          */
 
-        public function migrateVm($target, $bwlimit = null, $online = null, $restart = null, $target_storage = null, $timeout = null)
+        public function migrateVm($target, $bwlimit = null, $online = null, $restart = null, $skip_config_check = null, $target_storage = null, $timeout = null)
         {
             $params = [
                 'target' => $target,
                 'bwlimit' => $bwlimit,
                 'online' => $online,
                 'restart' => $restart,
+                'skip-config-check' => $skip_config_check,
                 'target-storage' => $target_storage,
                 'timeout' => $timeout
             ];
@@ -20660,7 +23043,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param bool $disable_cephx Disable cephx authentication. WARNING: cephx is a security feature protecting against man-in-the-middle attacks. Only consider disabling cephx if your network is private!
          * @param int $min_size Minimum number of available replicas per object to allow I/O
          * @param string $network Use specific network for all ceph related traffic
-         * @param int $pg_bits Placement group bits, used to specify the default number of placement groups. Depreacted. This setting was deprecated in recent Ceph versions.
+         * @param int $pg_bits Placement group bits, used to specify the default number of placement groups. Deprecated. This setting has been ignored since Ceph Nautilus.
          * @param int $size Targeted number of replicas per object
          * @return Result
          */
@@ -21129,9 +23512,9 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $mailto Deprecated: Use notification targets/matchers instead. Comma-separated list of email addresses or users that should receive email notifications.
          * @param string $mode Backup mode.
          *   Enum: snapshot,suspend,stop
-         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-         *   Enum: auto,legacy-sendmail,notification-system
+         * @param string $notes_template Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+         * @param string $notification_mode Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+         *   Enum: auto,legacy-sendmail,notification-system,none
          * @param string $pbs_change_detection_mode PBS mode used to detect file changes and switch encoding format for container backups.
          *   Enum: legacy,data,metadata
          * @param string $performance Other performance-related settings.
@@ -21789,6 +24172,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $comments6 Comments
          * @param string $gateway Default gateway address.
          * @param string $gateway6 Default ipv6 gateway address.
+         * @param bool $ip_forward Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
          * @param int $mtu MTU.
          * @param string $netmask Network mask.
          * @param int $netmask6 Network mask.
@@ -21800,10 +24184,11 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $slaves Specify the interfaces used by the bonding device.
          * @param int $vlan_id vlan-id for a custom named vlan interface (ifupdown2 only).
          * @param string $vlan_raw_device Specify the raw interface for the vlan interface.
+         * @param string $vrf VRF master interface.
          * @return Result
          */
 
-        public function createNetwork($iface, $type, $address = null, $address6 = null, $autostart = null, $bond_primary = null, $bond_mode = null, $bond_xmit_hash_policy = null, $bridge_ports = null, $bridge_vids = null, $bridge_vlan_aware = null, $cidr = null, $cidr6 = null, $comments = null, $comments6 = null, $gateway = null, $gateway6 = null, $mtu = null, $netmask = null, $netmask6 = null, $ovs_bonds = null, $ovs_bridge = null, $ovs_options = null, $ovs_ports = null, $ovs_tag = null, $slaves = null, $vlan_id = null, $vlan_raw_device = null)
+        public function createNetwork($iface, $type, $address = null, $address6 = null, $autostart = null, $bond_primary = null, $bond_mode = null, $bond_xmit_hash_policy = null, $bridge_ports = null, $bridge_vids = null, $bridge_vlan_aware = null, $cidr = null, $cidr6 = null, $comments = null, $comments6 = null, $gateway = null, $gateway6 = null, $ip_forward = null, $mtu = null, $netmask = null, $netmask6 = null, $ovs_bonds = null, $ovs_bridge = null, $ovs_options = null, $ovs_ports = null, $ovs_tag = null, $slaves = null, $vlan_id = null, $vlan_raw_device = null, $vrf = null)
         {
             $params = [
                 'iface' => $iface,
@@ -21823,6 +24208,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'comments6' => $comments6,
                 'gateway' => $gateway,
                 'gateway6' => $gateway6,
+                'ip-forward' => $ip_forward,
                 'mtu' => $mtu,
                 'netmask' => $netmask,
                 'netmask6' => $netmask6,
@@ -21833,7 +24219,8 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'ovs_tag' => $ovs_tag,
                 'slaves' => $slaves,
                 'vlan-id' => $vlan_id,
-                'vlan-raw-device' => $vlan_raw_device
+                'vlan-raw-device' => $vlan_raw_device,
+                'vrf' => $vrf
             ];
             return $this->client->create("/nodes/{$this->node}/network", $params);
         }
@@ -21922,6 +24309,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $delete A list of settings you want to delete.
          * @param string $gateway Default gateway address.
          * @param string $gateway6 Default ipv6 gateway address.
+         * @param bool $ip_forward Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
          * @param int $mtu MTU.
          * @param string $netmask Network mask.
          * @param int $netmask6 Network mask.
@@ -21933,10 +24321,11 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $slaves Specify the interfaces used by the bonding device.
          * @param int $vlan_id vlan-id for a custom named vlan interface (ifupdown2 only).
          * @param string $vlan_raw_device Specify the raw interface for the vlan interface.
+         * @param string $vrf VRF master interface.
          * @return Result
          */
 
-        public function updateNetwork($type, $address = null, $address6 = null, $autostart = null, $bond_primary = null, $bond_mode = null, $bond_xmit_hash_policy = null, $bridge_ports = null, $bridge_vids = null, $bridge_vlan_aware = null, $cidr = null, $cidr6 = null, $comments = null, $comments6 = null, $delete = null, $gateway = null, $gateway6 = null, $mtu = null, $netmask = null, $netmask6 = null, $ovs_bonds = null, $ovs_bridge = null, $ovs_options = null, $ovs_ports = null, $ovs_tag = null, $slaves = null, $vlan_id = null, $vlan_raw_device = null)
+        public function updateNetwork($type, $address = null, $address6 = null, $autostart = null, $bond_primary = null, $bond_mode = null, $bond_xmit_hash_policy = null, $bridge_ports = null, $bridge_vids = null, $bridge_vlan_aware = null, $cidr = null, $cidr6 = null, $comments = null, $comments6 = null, $delete = null, $gateway = null, $gateway6 = null, $ip_forward = null, $mtu = null, $netmask = null, $netmask6 = null, $ovs_bonds = null, $ovs_bridge = null, $ovs_options = null, $ovs_ports = null, $ovs_tag = null, $slaves = null, $vlan_id = null, $vlan_raw_device = null, $vrf = null)
         {
             $params = [
                 'type' => $type,
@@ -21956,6 +24345,7 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'delete' => $delete,
                 'gateway' => $gateway,
                 'gateway6' => $gateway6,
+                'ip-forward' => $ip_forward,
                 'mtu' => $mtu,
                 'netmask' => $netmask,
                 'netmask6' => $netmask6,
@@ -21966,7 +24356,8 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'ovs_tag' => $ovs_tag,
                 'slaves' => $slaves,
                 'vlan-id' => $vlan_id,
-                'vlan-raw-device' => $vlan_raw_device
+                'vlan-raw-device' => $vlan_raw_device,
+                'vrf' => $vrf
             ];
             return $this->client->set("/nodes/{$this->node}/network/{$this->iface}", $params);
         }
@@ -22289,6 +24680,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $nvmeof;
+        /**
+         * Get ScanNodeNodesNvmeof
+         * @return PVEScanNodeNodesNvmeof
+         */
+        public function getNvmeof()
+        {
+            return $this->nvmeof ?: ($this->nvmeof = new PVEScanNodeNodesNvmeof($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
         private $lvm;
         /**
          * Get ScanNodeNodesLvm
@@ -22509,6 +24912,46 @@ namespace Corsinvest\ProxmoxVE\Api {
         {
             $params = ['portal' => $portal];
             return $this->client->get("/nodes/{$this->node}/scan/iscsi", $params);
+        }
+    }
+
+    /**
+     * Class PVEScanNodeNodesNvmeof
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEScanNodeNodesNvmeof
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * List the NVMe over TCP subsystems offered to this node by a discovery controller.
+         * @param string $portal IPv4 or bracketed IPv6 discovery address with an optional port. Without a port, try 8009 then 4420.
+         * @return Result
+         */
+
+        public function nvmeofscan($portal)
+        {
+            $params = ['portal' => $portal];
+            return $this->client->get("/nodes/{$this->node}/scan/nvmeof", $params);
         }
     }
 
@@ -22875,6 +25318,449 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function usbscan()
         {
             return $this->client->get("/nodes/{$this->node}/hardware/usb");
+        }
+    }
+
+    /**
+     * Class PVENodeNodesSan
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVENodeNodesSan
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+        /**
+         * @ignore
+         */
+        private $iscsi;
+        /**
+         * Get SanNodeNodesIscsi
+         * @return PVESanNodeNodesIscsi
+         */
+        public function getIscsi()
+        {
+            return $this->iscsi ?: ($this->iscsi = new PVESanNodeNodesIscsi($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $nvmeof;
+        /**
+         * Get SanNodeNodesNvmeof
+         * @return PVESanNodeNodesNvmeof
+         */
+        public function getNvmeof()
+        {
+            return $this->nvmeof ?: ($this->nvmeof = new PVESanNodeNodesNvmeof($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $luns;
+        /**
+         * Get SanNodeNodesLuns
+         * @return PVESanNodeNodesLuns
+         */
+        public function getLuns()
+        {
+            return $this->luns ?: ($this->luns = new PVESanNodeNodesLuns($this->client, $this->node));
+        }
+
+
+        /**
+         * Directory index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/nodes/{$this->node}/san");
+        }
+    }
+    /**
+     * Class PVESanNodeNodesIscsi
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVESanNodeNodesIscsi
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+        /**
+         * @ignore
+         */
+        private $status;
+        /**
+         * Get IscsiSanNodeNodesStatus
+         * @return PVEIscsiSanNodeNodesStatus
+         */
+        public function getStatus()
+        {
+            return $this->status ?: ($this->status = new PVEIscsiSanNodeNodesStatus($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $target;
+        /**
+         * Get IscsiSanNodeNodesTarget
+         * @return PVEIscsiSanNodeNodesTarget
+         */
+        public function getTarget()
+        {
+            return $this->target ?: ($this->target = new PVEIscsiSanNodeNodesTarget($this->client, $this->node));
+        }
+
+
+        /**
+         * Node iSCSI index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/iscsi");
+        }
+    }
+    /**
+     * Class PVEIscsiSanNodeNodesStatus
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEIscsiSanNodeNodesStatus
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Report the iSCSI initiator identity and availability.
+         * @return Result
+         */
+
+        public function status()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/iscsi/status");
+        }
+    }
+
+    /**
+     * Class PVEIscsiSanNodeNodesTarget
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEIscsiSanNodeNodesTarget
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * List iSCSI targets and their sessions and devices.
+         * @return Result
+         */
+
+        public function targets()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/iscsi/target");
+        }
+    }
+
+    /**
+     * Class PVESanNodeNodesNvmeof
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVESanNodeNodesNvmeof
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+        /**
+         * @ignore
+         */
+        private $status;
+        /**
+         * Get NvmeofSanNodeNodesStatus
+         * @return PVENvmeofSanNodeNodesStatus
+         */
+        public function getStatus()
+        {
+            return $this->status ?: ($this->status = new PVENvmeofSanNodeNodesStatus($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $controller;
+        /**
+         * Get NvmeofSanNodeNodesController
+         * @return PVENvmeofSanNodeNodesController
+         */
+        public function getController()
+        {
+            return $this->controller ?: ($this->controller = new PVENvmeofSanNodeNodesController($this->client, $this->node));
+        }
+
+
+        /**
+         * Node NVMe over Fabrics index.
+         * @return Result
+         */
+
+        public function index()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/nvmeof");
+        }
+    }
+    /**
+     * Class PVENvmeofSanNodeNodesStatus
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVENvmeofSanNodeNodesStatus
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Report the NVMe host identity and nvme-cli availability.
+         * @return Result
+         */
+
+        public function status()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/nvmeof/status");
+        }
+    }
+
+    /**
+     * Class PVENvmeofSanNodeNodesController
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVENvmeofSanNodeNodesController
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+        /**
+         * Get ItemControllerNvmeofSanNodeNodesController
+         * @param controller
+         * @return PVEItemControllerNvmeofSanNodeNodesController
+         */
+        public function get($controller)
+        {
+            return new PVEItemControllerNvmeofSanNodeNodesController($this->client, $this->node, $controller);
+        }
+
+        /**
+         * List connected NVMe over Fabrics controllers and their states.
+         * @return Result
+         */
+
+        public function controllers()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/nvmeof/controller");
+        }
+    }
+    /**
+     * Class PVEItemControllerNvmeofSanNodeNodesController
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemControllerNvmeofSanNodeNodesController
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+
+        /**
+         * @ignore
+         */
+        private $controller;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node, $controller)
+        {
+            $this->client = $client;
+            $this->node = $node;
+            $this->controller = $controller;
+        }
+
+
+
+        /**
+         * Disconnect one fabrics controller. Refuse when a namespace in use has no other usable path. A storage still listing the portal reconnects it on activation.
+         * @param string $portal Refuse unless the controller still has this portal.
+         * @param string $subsysnqn Refuse unless the controller still has this subsystem NQN.
+         * @return Result
+         */
+
+        public function disconnect($portal = null, $subsysnqn = null)
+        {
+            $params = [
+                'portal' => $portal,
+                'subsysnqn' => $subsysnqn
+            ];
+            return $this->client->delete("/nodes/{$this->node}/san/nvmeof/controller/{$this->controller}", $params);
+        }
+    }
+
+    /**
+     * Class PVESanNodeNodesLuns
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVESanNodeNodesLuns
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * List the SAN LUNs of the node with their paths and cached usage.
+         * @return Result
+         */
+
+        public function luns()
+        {
+            return $this->client->get("/nodes/{$this->node}/san/luns");
         }
     }
 
@@ -24399,9 +27285,9 @@ namespace Corsinvest\ProxmoxVE\Api {
         }
         /**
          * Create an LVM Volume Group
-         * @param string $device The block device you want to create the volume group on
+         * @param string $device The block device you want to create the volume group on. Multipath mapped devices are supported.
          * @param string $name The storage identifier.
-         * @param bool $add_storage Configure storage using the Volume Group
+         * @param bool $add_storage Configure storage using the Volume Group. On a SAN LUN, this adds a new shared storage for all nodes. On a local disk, the storage is for this node, or this node joins a matching storage of that ID.
          * @return Result
          */
 
@@ -24449,7 +27335,7 @@ namespace Corsinvest\ProxmoxVE\Api {
 
 
         /**
-         * Remove an LVM Volume Group.
+         * Remove an LVM Volume Group. Refused if a shared storage is configured with a volume group of that name.
          * @param bool $cleanup_config Marks associated storage(s) as not available on this node anymore or removes them from the configuration (if configured for this node only).
          * @param bool $cleanup_disks Also wipe disks so they can be repurposed afterwards.
          * @return Result
@@ -24992,7 +27878,7 @@ namespace Corsinvest\ProxmoxVE\Api {
 
         /**
          * Wipe a disk or partition.
-         * @param string $disk Block device name
+         * @param string $disk Block device name. A SAN LUN can also be given by a by-id or mapper name.
          * @return Result
          */
 
@@ -25043,6 +27929,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
+        private $updateChangelogs;
+        /**
+         * Get AptNodeNodesUpdateChangelogs
+         * @return PVEAptNodeNodesUpdateChangelogs
+         */
+        public function getUpdateChangelogs()
+        {
+            return $this->updateChangelogs ?: ($this->updateChangelogs = new PVEAptNodeNodesUpdateChangelogs($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
         private $changelog;
         /**
          * Get AptNodeNodesChangelog
@@ -25051,6 +27949,54 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function getChangelog()
         {
             return $this->changelog ?: ($this->changelog = new PVEAptNodeNodesChangelog($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $history;
+        /**
+         * Get AptNodeNodesHistory
+         * @return PVEAptNodeNodesHistory
+         */
+        public function getHistory()
+        {
+            return $this->history ?: ($this->history = new PVEAptNodeNodesHistory($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $termlog;
+        /**
+         * Get AptNodeNodesTermlog
+         * @return PVEAptNodeNodesTermlog
+         */
+        public function getTermlog()
+        {
+            return $this->termlog ?: ($this->termlog = new PVEAptNodeNodesTermlog($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $installedChangelog;
+        /**
+         * Get AptNodeNodesInstalledChangelog
+         * @return PVEAptNodeNodesInstalledChangelog
+         */
+        public function getInstalledChangelog()
+        {
+            return $this->installedChangelog ?: ($this->installedChangelog = new PVEAptNodeNodesInstalledChangelog($this->client, $this->node));
+        }
+        /**
+         * @ignore
+         */
+        private $transactionChangelogs;
+        /**
+         * Get AptNodeNodesTransactionChangelogs
+         * @return PVEAptNodeNodesTransactionChangelogs
+         */
+        public function getTransactionChangelogs()
+        {
+            return $this->transactionChangelogs ?: ($this->transactionChangelogs = new PVEAptNodeNodesTransactionChangelogs($this->client, $this->node));
         }
         /**
          * @ignore
@@ -25142,6 +28088,44 @@ namespace Corsinvest\ProxmoxVE\Api {
     }
 
     /**
+     * Class PVEAptNodeNodesUpdateChangelogs
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAptNodeNodesUpdateChangelogs
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Get the changelog entries for pending updates, grouped by source package.
+         * @return Result
+         */
+
+        public function updateChangelogs()
+        {
+            return $this->client->get("/nodes/{$this->node}/apt/update-changelogs");
+        }
+    }
+
+    /**
      * Class PVEAptNodeNodesChangelog
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
@@ -25182,6 +28166,191 @@ namespace Corsinvest\ProxmoxVE\Api {
                 'version' => $version
             ];
             return $this->client->get("/nodes/{$this->node}/apt/changelog", $params);
+        }
+    }
+
+    /**
+     * Class PVEAptNodeNodesHistory
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAptNodeNodesHistory
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * List past APT transactions and their package changes, newest first.
+         * @param int $limit List at most this many transactions.
+         * @param string $package Only list transactions that changed this package.
+         * @param int $since Only list transactions that started at or after this Unix epoch.
+         * @param int $until Only list transactions that started at or before this Unix epoch.
+         * @return Result
+         */
+
+        public function history($limit = null, $package = null, $since = null, $until = null)
+        {
+            $params = [
+                'limit' => $limit,
+                'package' => $package,
+                'since' => $since,
+                'until' => $until
+            ];
+            return $this->client->get("/nodes/{$this->node}/apt/history", $params);
+        }
+    }
+
+    /**
+     * Class PVEAptNodeNodesTermlog
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAptNodeNodesTermlog
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Get the terminal output of a past APT transaction.
+         * @param int $start_time Start time of the transaction, as listed in the APT history.
+         * @param string $format Format of the output, 'styled' keeps bold, dim and the basic foreground colors as SGR escape sequences, each setting the complete style and none spanning a line break.
+         *   Enum: plain,styled
+         * @param int $start_index Start index of the transaction, as listed in the APT history.
+         * @return Result
+         */
+
+        public function termlog($start_time, $format = null, $start_index = null)
+        {
+            $params = [
+                'start-time' => $start_time,
+                'format' => $format,
+                'start-index' => $start_index
+            ];
+            return $this->client->get("/nodes/{$this->node}/apt/termlog", $params);
+        }
+    }
+
+    /**
+     * Class PVEAptNodeNodesInstalledChangelog
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAptNodeNodesInstalledChangelog
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Get the Debian changelog that an installed package ships, optionally limited to a version range.
+         * @param string $name Name of the installed package.
+         * @param string $since_version Only list the entries of versions later than this one.
+         * @param string $to_version Only list the entries of versions up to including this one, or only the newest entry if the changelog does not list this version.
+         * @return Result
+         */
+
+        public function installedChangelog($name, $since_version = null, $to_version = null)
+        {
+            $params = [
+                'name' => $name,
+                'since-version' => $since_version,
+                'to-version' => $to_version
+            ];
+            return $this->client->get("/nodes/{$this->node}/apt/installed-changelog", $params);
+        }
+    }
+
+    /**
+     * Class PVEAptNodeNodesTransactionChangelogs
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAptNodeNodesTransactionChangelogs
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Get the changelog entries for the package changes of a past APT transaction, from the changelogs of the installed packages.
+         * @param int $start_time Start time of the transaction, as listed in the APT history.
+         * @param int $start_index Start index of the transaction, as listed in the APT history.
+         * @return Result
+         */
+
+        public function transactionChangelogs($start_time, $start_index = null)
+        {
+            $params = [
+                'start-time' => $start_time,
+                'start-index' => $start_index
+            ];
+            return $this->client->get("/nodes/{$this->node}/apt/transaction-changelogs", $params);
         }
     }
 
@@ -25611,7 +28780,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param int $nf_conntrack_max Maximum number of tracked connections.
          * @param int $nf_conntrack_tcp_timeout_established Conntrack established timeout.
          * @param int $nf_conntrack_tcp_timeout_syn_recv Conntrack syn recv timeout.
-         * @param bool $nftables Enable nftables based firewall (tech preview)
+         * @param bool $nftables Enable nftables based firewall.
          * @param bool $nosmurfs Enable SMURFS filter.
          * @param bool $protection_synflood Enable synflood protection
          * @param int $protection_synflood_burst Synflood protection rate burst by ip src.
@@ -26137,7 +29306,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         }
         /**
          * Renew existing certificate from CA.
-         * @param bool $force Force renewal even if expiry is more than 30 days away.
+         * @param bool $force Force renewal even if the certificate is not yet due for renewal.
          * @return Result
          */
 
@@ -26581,7 +29750,7 @@ namespace Corsinvest\ProxmoxVE\Api {
 
 
         /**
-         * Get all neighbors for a fabric.
+         * Get all neighbors for a fabric, empty if this node is not part of it.
          * @return Result
          */
 
@@ -26625,7 +29794,7 @@ namespace Corsinvest\ProxmoxVE\Api {
 
 
         /**
-         * Get all interfaces for a fabric.
+         * Get all interfaces for a fabric, empty if this node is not part of it.
          * @return Result
          */
 
@@ -27024,6 +30193,151 @@ namespace Corsinvest\ProxmoxVE\Api {
         public function macVrf()
         {
             return $this->client->get("/nodes/{$this->node}/sdn/vnets/{$this->vnet}/mac-vrf");
+        }
+    }
+
+    /**
+     * Class PVENodeNodesAccessLog
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVENodeNodesAccessLog
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+        /**
+         * @ignore
+         */
+        private $stats;
+        /**
+         * Get AccessLogNodeNodesStats
+         * @return PVEAccessLogNodeNodesStats
+         */
+        public function getStats()
+        {
+            return $this->stats ?: ($this->stats = new PVEAccessLogNodeNodesStats($this->client, $this->node));
+        }
+
+
+        /**
+         * Read a page of the API access log of pveproxy and spiceproxy, including its rotated copies, newest requests first. A page ends once enough requests matched or after reading 512 MiB of log data, also without any match, and the next page continues at its 'next-cursor'. The values of query parameters are redacted for all but root@pam.
+         * @param string $after Only the requests logged after this position, the 'head-cursor' of an earlier page, to follow the log. Cannot be combined with 'cursor'.
+         * @param string $auth_id Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+         * @param bool $auth_id_exact Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+         * @param string $client Only requests from this client address.
+         * @param string $cursor Continue with the requests logged before this position, the 'next-cursor' of the previous page.
+         * @param int $limit The maximum number of requests to return.
+         * @param int $max_status Only responses with a known HTTP status code of at most this value.
+         * @param string $method Only requests with this HTTP method.
+         * @param int $min_status Only responses with a known HTTP status code of at least this value.
+         * @param string $path Only requests whose path contains this text.
+         * @param string $path_group Only requests whose path falls into this group, as the statistics list them.
+         * @param string $search Only requests whose client address, user or path contains this text, ignoring case.
+         * @param int $since Only requests logged at or after this UNIX epoch.
+         * @param int $until Only requests logged at or before this UNIX epoch.
+         * @return Result
+         */
+
+        public function accessLog($after = null, $auth_id = null, $auth_id_exact = null, $client = null, $cursor = null, $limit = null, $max_status = null, $method = null, $min_status = null, $path = null, $path_group = null, $search = null, $since = null, $until = null)
+        {
+            $params = [
+                'after' => $after,
+                'auth-id' => $auth_id,
+                'auth-id-exact' => $auth_id_exact,
+                'client' => $client,
+                'cursor' => $cursor,
+                'limit' => $limit,
+                'max-status' => $max_status,
+                'method' => $method,
+                'min-status' => $min_status,
+                'path' => $path,
+                'path-group' => $path_group,
+                'search' => $search,
+                'since' => $since,
+                'until' => $until
+            ];
+            return $this->client->get("/nodes/{$this->node}/access-log", $params);
+        }
+    }
+    /**
+     * Class PVEAccessLogNodeNodesStats
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEAccessLogNodeNodesStats
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Count the requests of the API access log of pveproxy and spiceproxy, including its rotated copies, in a time range, which defaults to the last day. As the log is not ordered by time, the counting reads through the files like a page of the access log does, as much as one page at most, and tells which parts of the files it covered.
+         * @param string $auth_id Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+         * @param bool $auth_id_exact Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+         * @param int $bucket The length of a histogram bucket in seconds, chosen for at most 300 buckets if not set.
+         * @param string $client Only requests from this client address.
+         * @param int $max_status Only responses with a known HTTP status code of at most this value.
+         * @param string $method Only requests with this HTTP method.
+         * @param int $min_status Only responses with a known HTTP status code of at least this value.
+         * @param string $path Only requests whose path contains this text.
+         * @param string $path_group Only requests whose path falls into this group, as the statistics list them.
+         * @param string $search Only requests whose client address, user or path contains this text, ignoring case.
+         * @param int $since Only requests logged at or after this UNIX epoch.
+         * @param int $top The number of values with the most requests to list.
+         * @param int $until Only requests logged at or before this UNIX epoch.
+         * @return Result
+         */
+
+        public function accessLogStats($auth_id = null, $auth_id_exact = null, $bucket = null, $client = null, $max_status = null, $method = null, $min_status = null, $path = null, $path_group = null, $search = null, $since = null, $top = null, $until = null)
+        {
+            $params = [
+                'auth-id' => $auth_id,
+                'auth-id-exact' => $auth_id_exact,
+                'bucket' => $bucket,
+                'client' => $client,
+                'max-status' => $max_status,
+                'method' => $method,
+                'min-status' => $min_status,
+                'path' => $path,
+                'path-group' => $path_group,
+                'search' => $search,
+                'since' => $since,
+                'top' => $top,
+                'until' => $until
+            ];
+            return $this->client->get("/nodes/{$this->node}/access-log/stats", $params);
         }
     }
 
@@ -28149,10 +31463,51 @@ namespace Corsinvest\ProxmoxVE\Api {
     }
 
     /**
-     * Class PVEStorage
+     * Class PVENodeNodesMaintenance
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
-    class PVEStorage
+    class PVENodeNodesMaintenance
+    {
+
+        /**
+         * @ignore
+         */
+        private $node;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $node)
+        {
+            $this->client = $client;
+            $this->node = $node;
+        }
+
+
+
+        /**
+         * Enable or disable maintenance mode for the node. Currently, this only requests the HA node maintenance mode.
+         * @param string $maintenance_mode Specifies whether the maintenance mode for the specified node should be enabled or disabled.
+         *   Enum: enable,disable
+         * @return Result
+         */
+
+        public function maintenanceSet($maintenance_mode)
+        {
+            $params = ['maintenance-mode' => $maintenance_mode];
+            return $this->client->set("/nodes/{$this->node}/maintenance", $params);
+        }
+    }
+
+    /**
+     * Class PVEPlugins
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEPlugins
     {
 
         /**
@@ -28167,482 +31522,18 @@ namespace Corsinvest\ProxmoxVE\Api {
         {
             $this->client = $client;
         }
-
-
-        /**
-         * Get ItemStorageStorage
-         * @param storage
-         * @return PVEItemStorageStorage
-         */
-        public function get($storage)
-        {
-            return new PVEItemStorageStorage($this->client, $storage);
-        }
-
-        /**
-         * Storage index.
-         * @param string $type Only list storage of specific type
-         *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
-         * @return Result
-         */
-
-        public function index($type = null)
-        {
-            $params = ['type' => $type];
-            return $this->client->get("/storage", $params);
-        }
-        /**
-         * Create a new storage.
-         * @param string $storage The storage identifier.
-         * @param string $type Storage type.
-         *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
-         * @param string $authsupported Authsupported.
-         * @param string $base Base volume. This volume is automatically activated.
-         * @param string $blocksize ZFS block size
-         * @param string $bwlimit Set I/O bandwidth limit for various operations (in KiB/s).
-         * @param string $comstar_hg host group for comstar views
-         * @param string $comstar_tg target group for comstar views
-         * @param string $content Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-         * @param string $content_dirs Overrides for default content type directories.
-         * @param bool $create_base_path Create the base directory if it doesn't exist.
-         * @param bool $create_subdirs Populate the directory with the default structure.
-         * @param string $data_pool Data Pool (for erasure coding only)
-         * @param string $datastore Proxmox Backup Server datastore name.
-         * @param bool $disable Flag to disable the storage.
-         * @param string $domain CIFS domain.
-         * @param string $encryption_key Encryption key. Use 'autogen' to generate one automatically without passphrase.
-         * @param string $export NFS export path.
-         * @param string $fingerprint Certificate SHA 256 fingerprint.
-         * @param string $format Default image format.
-         *   Enum: raw,qcow2,subvol,vmdk
-         * @param string $fs_name The Ceph filesystem name.
-         * @param bool $fuse Mount CephFS through FUSE.
-         * @param string $is_mountpoint Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-         * @param string $iscsiprovider iscsi provider
-         * @param string $keyring Client keyring contents (for external clusters).
-         * @param bool $krbd Always access rbd through krbd kernel module.
-         * @param string $lio_tpg target portal group for Linux LIO targets
-         * @param string $master_pubkey Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-         * @param int $max_protected_backups Maximal number of protected backups per guest. Use '-1' for unlimited.
-         * @param bool $mkdir Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-         * @param string $monhost IP addresses of monitors (for external clusters).
-         * @param string $mountpoint mount point
-         * @param string $namespace Namespace.
-         * @param bool $nocow Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-         * @param string $nodes List of nodes for which the storage configuration applies.
-         * @param bool $nowritecache disable write caching on the target
-         * @param string $options NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-         * @param string $password Password for accessing the share/datastore.
-         * @param string $path File system path.
-         * @param string $pool Pool.
-         * @param int $port Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-         * @param string $portal iSCSI portal (IP or DNS name with optional port).
-         * @param string $preallocation Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
-         *   Enum: off,metadata,falloc,full
-         * @param string $prune_backups The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-         * @param bool $saferemove Zero-out data when removing LVs.
-         * @param int $saferemove_stepsize Wipe step size in MiB. It will be capped to the maximum supported by the storage.
-         *   Enum: 1,2,4,8,16,32
-         * @param string $saferemove_throughput Wipe throughput (cstream -t parameter value).
-         * @param string $server Server IP or DNS name.
-         * @param string $share CIFS share.
-         * @param bool $shared Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-         * @param bool $skip_cert_verification Disable TLS certificate verification, only enable on fully trusted networks!
-         * @param string $smbversion SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
-         *   Enum: default,2.0,2.1,3,3.0,3.11
-         * @param bool $snapshot_as_volume_chain Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-         * @param bool $sparse use sparse volumes
-         * @param string $subdir Subdir to mount.
-         * @param bool $tagged_only Only list logical volumes tagged with 'pve-vm-ID'.
-         * @param string $target iSCSI target.
-         * @param string $thinpool LVM thin pool LV name.
-         * @param string $username RBD Id.
-         * @param string $vgname Volume group name.
-         * @param string $zfs_base_path Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-         * @return Result
-         */
-
-        public function create($storage, $type, $authsupported = null, $base = null, $blocksize = null, $bwlimit = null, $comstar_hg = null, $comstar_tg = null, $content = null, $content_dirs = null, $create_base_path = null, $create_subdirs = null, $data_pool = null, $datastore = null, $disable = null, $domain = null, $encryption_key = null, $export = null, $fingerprint = null, $format = null, $fs_name = null, $fuse = null, $is_mountpoint = null, $iscsiprovider = null, $keyring = null, $krbd = null, $lio_tpg = null, $master_pubkey = null, $max_protected_backups = null, $mkdir = null, $monhost = null, $mountpoint = null, $namespace = null, $nocow = null, $nodes = null, $nowritecache = null, $options = null, $password = null, $path = null, $pool = null, $port = null, $portal = null, $preallocation = null, $prune_backups = null, $saferemove = null, $saferemove_stepsize = null, $saferemove_throughput = null, $server = null, $share = null, $shared = null, $skip_cert_verification = null, $smbversion = null, $snapshot_as_volume_chain = null, $sparse = null, $subdir = null, $tagged_only = null, $target = null, $thinpool = null, $username = null, $vgname = null, $zfs_base_path = null)
-        {
-            $params = [
-                'storage' => $storage,
-                'type' => $type,
-                'authsupported' => $authsupported,
-                'base' => $base,
-                'blocksize' => $blocksize,
-                'bwlimit' => $bwlimit,
-                'comstar_hg' => $comstar_hg,
-                'comstar_tg' => $comstar_tg,
-                'content' => $content,
-                'content-dirs' => $content_dirs,
-                'create-base-path' => $create_base_path,
-                'create-subdirs' => $create_subdirs,
-                'data-pool' => $data_pool,
-                'datastore' => $datastore,
-                'disable' => $disable,
-                'domain' => $domain,
-                'encryption-key' => $encryption_key,
-                'export' => $export,
-                'fingerprint' => $fingerprint,
-                'format' => $format,
-                'fs-name' => $fs_name,
-                'fuse' => $fuse,
-                'is_mountpoint' => $is_mountpoint,
-                'iscsiprovider' => $iscsiprovider,
-                'keyring' => $keyring,
-                'krbd' => $krbd,
-                'lio_tpg' => $lio_tpg,
-                'master-pubkey' => $master_pubkey,
-                'max-protected-backups' => $max_protected_backups,
-                'mkdir' => $mkdir,
-                'monhost' => $monhost,
-                'mountpoint' => $mountpoint,
-                'namespace' => $namespace,
-                'nocow' => $nocow,
-                'nodes' => $nodes,
-                'nowritecache' => $nowritecache,
-                'options' => $options,
-                'password' => $password,
-                'path' => $path,
-                'pool' => $pool,
-                'port' => $port,
-                'portal' => $portal,
-                'preallocation' => $preallocation,
-                'prune-backups' => $prune_backups,
-                'saferemove' => $saferemove,
-                'saferemove-stepsize' => $saferemove_stepsize,
-                'saferemove_throughput' => $saferemove_throughput,
-                'server' => $server,
-                'share' => $share,
-                'shared' => $shared,
-                'skip-cert-verification' => $skip_cert_verification,
-                'smbversion' => $smbversion,
-                'snapshot-as-volume-chain' => $snapshot_as_volume_chain,
-                'sparse' => $sparse,
-                'subdir' => $subdir,
-                'tagged_only' => $tagged_only,
-                'target' => $target,
-                'thinpool' => $thinpool,
-                'username' => $username,
-                'vgname' => $vgname,
-                'zfs-base-path' => $zfs_base_path
-            ];
-            return $this->client->create("/storage", $params);
-        }
-    }
-    /**
-     * Class PVEItemStorageStorage
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemStorageStorage
-    {
 
         /**
          * @ignore
          */
         private $storage;
         /**
-         * @ignore
+         * Get PluginsStorage
+         * @return PVEPluginsStorage
          */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $storage)
+        public function getStorage()
         {
-            $this->client = $client;
-            $this->storage = $storage;
-        }
-
-
-
-        /**
-         * Delete storage configuration.
-         * @return Result
-         */
-
-        public function delete()
-        {
-            return $this->client->delete("/storage/{$this->storage}");
-        }
-        /**
-         * Read storage configuration.
-         * @return Result
-         */
-
-        public function read()
-        {
-            return $this->client->get("/storage/{$this->storage}");
-        }
-        /**
-         * Update storage configuration.
-         * @param string $blocksize ZFS block size
-         * @param string $bwlimit Set I/O bandwidth limit for various operations (in KiB/s).
-         * @param string $comstar_hg host group for comstar views
-         * @param string $comstar_tg target group for comstar views
-         * @param string $content Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-         * @param string $content_dirs Overrides for default content type directories.
-         * @param bool $create_base_path Create the base directory if it doesn't exist.
-         * @param bool $create_subdirs Populate the directory with the default structure.
-         * @param string $data_pool Data Pool (for erasure coding only)
-         * @param string $delete A list of settings you want to delete.
-         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-         * @param bool $disable Flag to disable the storage.
-         * @param string $domain CIFS domain.
-         * @param string $encryption_key Encryption key. Use 'autogen' to generate one automatically without passphrase.
-         * @param string $fingerprint Certificate SHA 256 fingerprint.
-         * @param string $format Default image format.
-         *   Enum: raw,qcow2,subvol,vmdk
-         * @param string $fs_name The Ceph filesystem name.
-         * @param bool $fuse Mount CephFS through FUSE.
-         * @param string $is_mountpoint Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-         * @param string $keyring Client keyring contents (for external clusters).
-         * @param bool $krbd Always access rbd through krbd kernel module.
-         * @param string $lio_tpg target portal group for Linux LIO targets
-         * @param string $master_pubkey Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-         * @param int $max_protected_backups Maximal number of protected backups per guest. Use '-1' for unlimited.
-         * @param bool $mkdir Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-         * @param string $monhost IP addresses of monitors (for external clusters).
-         * @param string $mountpoint mount point
-         * @param string $namespace Namespace.
-         * @param bool $nocow Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-         * @param string $nodes List of nodes for which the storage configuration applies.
-         * @param bool $nowritecache disable write caching on the target
-         * @param string $options NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-         * @param string $password Password for accessing the share/datastore.
-         * @param string $pool Pool.
-         * @param int $port Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-         * @param string $preallocation Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
-         *   Enum: off,metadata,falloc,full
-         * @param string $prune_backups The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-         * @param bool $saferemove Zero-out data when removing LVs.
-         * @param int $saferemove_stepsize Wipe step size in MiB. It will be capped to the maximum supported by the storage.
-         *   Enum: 1,2,4,8,16,32
-         * @param string $saferemove_throughput Wipe throughput (cstream -t parameter value).
-         * @param string $server Server IP or DNS name.
-         * @param bool $shared Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-         * @param bool $skip_cert_verification Disable TLS certificate verification, only enable on fully trusted networks!
-         * @param string $smbversion SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
-         *   Enum: default,2.0,2.1,3,3.0,3.11
-         * @param bool $snapshot_as_volume_chain Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-         * @param bool $sparse use sparse volumes
-         * @param string $subdir Subdir to mount.
-         * @param bool $tagged_only Only list logical volumes tagged with 'pve-vm-ID'.
-         * @param string $username RBD Id.
-         * @param string $zfs_base_path Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-         * @return Result
-         */
-
-        public function update($blocksize = null, $bwlimit = null, $comstar_hg = null, $comstar_tg = null, $content = null, $content_dirs = null, $create_base_path = null, $create_subdirs = null, $data_pool = null, $delete = null, $digest = null, $disable = null, $domain = null, $encryption_key = null, $fingerprint = null, $format = null, $fs_name = null, $fuse = null, $is_mountpoint = null, $keyring = null, $krbd = null, $lio_tpg = null, $master_pubkey = null, $max_protected_backups = null, $mkdir = null, $monhost = null, $mountpoint = null, $namespace = null, $nocow = null, $nodes = null, $nowritecache = null, $options = null, $password = null, $pool = null, $port = null, $preallocation = null, $prune_backups = null, $saferemove = null, $saferemove_stepsize = null, $saferemove_throughput = null, $server = null, $shared = null, $skip_cert_verification = null, $smbversion = null, $snapshot_as_volume_chain = null, $sparse = null, $subdir = null, $tagged_only = null, $username = null, $zfs_base_path = null)
-        {
-            $params = [
-                'blocksize' => $blocksize,
-                'bwlimit' => $bwlimit,
-                'comstar_hg' => $comstar_hg,
-                'comstar_tg' => $comstar_tg,
-                'content' => $content,
-                'content-dirs' => $content_dirs,
-                'create-base-path' => $create_base_path,
-                'create-subdirs' => $create_subdirs,
-                'data-pool' => $data_pool,
-                'delete' => $delete,
-                'digest' => $digest,
-                'disable' => $disable,
-                'domain' => $domain,
-                'encryption-key' => $encryption_key,
-                'fingerprint' => $fingerprint,
-                'format' => $format,
-                'fs-name' => $fs_name,
-                'fuse' => $fuse,
-                'is_mountpoint' => $is_mountpoint,
-                'keyring' => $keyring,
-                'krbd' => $krbd,
-                'lio_tpg' => $lio_tpg,
-                'master-pubkey' => $master_pubkey,
-                'max-protected-backups' => $max_protected_backups,
-                'mkdir' => $mkdir,
-                'monhost' => $monhost,
-                'mountpoint' => $mountpoint,
-                'namespace' => $namespace,
-                'nocow' => $nocow,
-                'nodes' => $nodes,
-                'nowritecache' => $nowritecache,
-                'options' => $options,
-                'password' => $password,
-                'pool' => $pool,
-                'port' => $port,
-                'preallocation' => $preallocation,
-                'prune-backups' => $prune_backups,
-                'saferemove' => $saferemove,
-                'saferemove-stepsize' => $saferemove_stepsize,
-                'saferemove_throughput' => $saferemove_throughput,
-                'server' => $server,
-                'shared' => $shared,
-                'skip-cert-verification' => $skip_cert_verification,
-                'smbversion' => $smbversion,
-                'snapshot-as-volume-chain' => $snapshot_as_volume_chain,
-                'sparse' => $sparse,
-                'subdir' => $subdir,
-                'tagged_only' => $tagged_only,
-                'username' => $username,
-                'zfs-base-path' => $zfs_base_path
-            ];
-            return $this->client->set("/storage/{$this->storage}", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccess
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccess
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-        /**
-         * @ignore
-         */
-        private $users;
-        /**
-         * Get AccessUsers
-         * @return PVEAccessUsers
-         */
-        public function getUsers()
-        {
-            return $this->users ?: ($this->users = new PVEAccessUsers($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $groups;
-        /**
-         * Get AccessGroups
-         * @return PVEAccessGroups
-         */
-        public function getGroups()
-        {
-            return $this->groups ?: ($this->groups = new PVEAccessGroups($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $roles;
-        /**
-         * Get AccessRoles
-         * @return PVEAccessRoles
-         */
-        public function getRoles()
-        {
-            return $this->roles ?: ($this->roles = new PVEAccessRoles($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $acl;
-        /**
-         * Get AccessAcl
-         * @return PVEAccessAcl
-         */
-        public function getAcl()
-        {
-            return $this->acl ?: ($this->acl = new PVEAccessAcl($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $domains;
-        /**
-         * Get AccessDomains
-         * @return PVEAccessDomains
-         */
-        public function getDomains()
-        {
-            return $this->domains ?: ($this->domains = new PVEAccessDomains($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $openid;
-        /**
-         * Get AccessOpenid
-         * @return PVEAccessOpenid
-         */
-        public function getOpenid()
-        {
-            return $this->openid ?: ($this->openid = new PVEAccessOpenid($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $tfa;
-        /**
-         * Get AccessTfa
-         * @return PVEAccessTfa
-         */
-        public function getTfa()
-        {
-            return $this->tfa ?: ($this->tfa = new PVEAccessTfa($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $ticket;
-        /**
-         * Get AccessTicket
-         * @return PVEAccessTicket
-         */
-        public function getTicket()
-        {
-            return $this->ticket ?: ($this->ticket = new PVEAccessTicket($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $vncticket;
-        /**
-         * Get AccessVncticket
-         * @return PVEAccessVncticket
-         */
-        public function getVncticket()
-        {
-            return $this->vncticket ?: ($this->vncticket = new PVEAccessVncticket($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $password;
-        /**
-         * Get AccessPassword
-         * @return PVEAccessPassword
-         */
-        public function getPassword()
-        {
-            return $this->password ?: ($this->password = new PVEAccessPassword($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $permissions;
-        /**
-         * Get AccessPermissions
-         * @return PVEAccessPermissions
-         */
-        public function getPermissions()
-        {
-            return $this->permissions ?: ($this->permissions = new PVEAccessPermissions($this->client));
+            return $this->storage ?: ($this->storage = new PVEPluginsStorage($this->client));
         }
 
 
@@ -28653,1057 +31544,14 @@ namespace Corsinvest\ProxmoxVE\Api {
 
         public function index()
         {
-            return $this->client->get("/access");
+            return $this->client->get("/plugins");
         }
     }
     /**
-     * Class PVEAccessUsers
+     * Class PVEPluginsStorage
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
-    class PVEAccessUsers
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-        /**
-         * Get ItemUsersAccessUserid
-         * @param userid
-         * @return PVEItemUsersAccessUserid
-         */
-        public function get($userid)
-        {
-            return new PVEItemUsersAccessUserid($this->client, $userid);
-        }
-
-        /**
-         * User index.
-         * @param bool $enabled Optional filter for enable property.
-         * @param bool $full Include group and token information.
-         * @return Result
-         */
-
-        public function index($enabled = null, $full = null)
-        {
-            $params = [
-                'enabled' => $enabled,
-                'full' => $full
-            ];
-            return $this->client->get("/access/users", $params);
-        }
-        /**
-         * Create new user.
-         * @param string $userid Full User ID, in the `name@realm` format.
-         * @param string $comment 
-         * @param string $email 
-         * @param bool $enable Enable the account (default). You can set this to '0' to disable the account
-         * @param int $expire Account expiration date (seconds since epoch). '0' means no expiration date.
-         * @param string $firstname 
-         * @param string $groups 
-         * @param string $keys Keys for two factor auth (yubico).
-         * @param string $lastname 
-         * @param string $password Initial password.
-         * @return Result
-         */
-
-        public function createUser($userid, $comment = null, $email = null, $enable = null, $expire = null, $firstname = null, $groups = null, $keys = null, $lastname = null, $password = null)
-        {
-            $params = [
-                'userid' => $userid,
-                'comment' => $comment,
-                'email' => $email,
-                'enable' => $enable,
-                'expire' => $expire,
-                'firstname' => $firstname,
-                'groups' => $groups,
-                'keys' => $keys,
-                'lastname' => $lastname,
-                'password' => $password
-            ];
-            return $this->client->create("/access/users", $params);
-        }
-    }
-    /**
-     * Class PVEItemUsersAccessUserid
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemUsersAccessUserid
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-        }
-
-        /**
-         * @ignore
-         */
-        private $tfa;
-        /**
-         * Get UseridUsersAccessTfa
-         * @return PVEUseridUsersAccessTfa
-         */
-        public function getTfa()
-        {
-            return $this->tfa ?: ($this->tfa = new PVEUseridUsersAccessTfa($this->client, $this->userid));
-        }
-        /**
-         * @ignore
-         */
-        private $unlockTfa;
-        /**
-         * Get UseridUsersAccessUnlockTfa
-         * @return PVEUseridUsersAccessUnlockTfa
-         */
-        public function getUnlockTfa()
-        {
-            return $this->unlockTfa ?: ($this->unlockTfa = new PVEUseridUsersAccessUnlockTfa($this->client, $this->userid));
-        }
-        /**
-         * @ignore
-         */
-        private $token;
-        /**
-         * Get UseridUsersAccessToken
-         * @return PVEUseridUsersAccessToken
-         */
-        public function getToken()
-        {
-            return $this->token ?: ($this->token = new PVEUseridUsersAccessToken($this->client, $this->userid));
-        }
-
-
-        /**
-         * Delete user.
-         * @return Result
-         */
-
-        public function deleteUser()
-        {
-            return $this->client->delete("/access/users/{$this->userid}");
-        }
-        /**
-         * Get user configuration.
-         * @return Result
-         */
-
-        public function readUser()
-        {
-            return $this->client->get("/access/users/{$this->userid}");
-        }
-        /**
-         * Update user configuration.
-         * @param bool $append 
-         * @param string $comment 
-         * @param string $email 
-         * @param bool $enable Enable the account (default). You can set this to '0' to disable the account
-         * @param int $expire Account expiration date (seconds since epoch). '0' means no expiration date.
-         * @param string $firstname 
-         * @param string $groups 
-         * @param string $keys Keys for two factor auth (yubico).
-         * @param string $lastname 
-         * @return Result
-         */
-
-        public function updateUser($append = null, $comment = null, $email = null, $enable = null, $expire = null, $firstname = null, $groups = null, $keys = null, $lastname = null)
-        {
-            $params = [
-                'append' => $append,
-                'comment' => $comment,
-                'email' => $email,
-                'enable' => $enable,
-                'expire' => $expire,
-                'firstname' => $firstname,
-                'groups' => $groups,
-                'keys' => $keys,
-                'lastname' => $lastname
-            ];
-            return $this->client->set("/access/users/{$this->userid}", $params);
-        }
-    }
-    /**
-     * Class PVEUseridUsersAccessTfa
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEUseridUsersAccessTfa
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-        }
-
-
-
-        /**
-         * Get user TFA types (Personal and Realm).
-         * @param bool $multiple Request all entries as an array.
-         * @return Result
-         */
-
-        public function readUserTfaType($multiple = null)
-        {
-            $params = ['multiple' => $multiple];
-            return $this->client->get("/access/users/{$this->userid}/tfa", $params);
-        }
-    }
-
-    /**
-     * Class PVEUseridUsersAccessUnlockTfa
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEUseridUsersAccessUnlockTfa
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-        }
-
-
-
-        /**
-         * Unlock a user's TFA authentication.
-         * @return Result
-         */
-
-        public function unlockTfa()
-        {
-            return $this->client->set("/access/users/{$this->userid}/unlock-tfa");
-        }
-    }
-
-    /**
-     * Class PVEUseridUsersAccessToken
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEUseridUsersAccessToken
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-        }
-
-
-        /**
-         * Get ItemTokenUseridUsersAccessTokenid
-         * @param tokenid
-         * @return PVEItemTokenUseridUsersAccessTokenid
-         */
-        public function get($tokenid)
-        {
-            return new PVEItemTokenUseridUsersAccessTokenid($this->client, $this->userid, $tokenid);
-        }
-
-        /**
-         * Get user API tokens.
-         * @return Result
-         */
-
-        public function tokenIndex()
-        {
-            return $this->client->get("/access/users/{$this->userid}/token");
-        }
-    }
-    /**
-     * Class PVEItemTokenUseridUsersAccessTokenid
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemTokenUseridUsersAccessTokenid
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-
-        /**
-         * @ignore
-         */
-        private $tokenid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid, $tokenid)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-            $this->tokenid = $tokenid;
-        }
-
-
-
-        /**
-         * Remove API token for a specific user.
-         * @return Result
-         */
-
-        public function removeToken()
-        {
-            return $this->client->delete("/access/users/{$this->userid}/token/{$this->tokenid}");
-        }
-        /**
-         * Get specific API token information.
-         * @return Result
-         */
-
-        public function readToken()
-        {
-            return $this->client->get("/access/users/{$this->userid}/token/{$this->tokenid}");
-        }
-        /**
-         * Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
-         * @param string $comment 
-         * @param int $expire API token expiration date (seconds since epoch). '0' means no expiration date.
-         * @param bool $privsep Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-         * @return Result
-         */
-
-        public function generateToken($comment = null, $expire = null, $privsep = null)
-        {
-            $params = [
-                'comment' => $comment,
-                'expire' => $expire,
-                'privsep' => $privsep
-            ];
-            return $this->client->create("/access/users/{$this->userid}/token/{$this->tokenid}", $params);
-        }
-        /**
-         * Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
-         * @param string $comment 
-         * @param string $delete A list of settings you want to delete.
-         * @param int $expire API token expiration date (seconds since epoch). '0' means no expiration date.
-         * @param bool $privsep Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-         * @param bool $regenerate Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
-         * @return Result
-         */
-
-        public function updateTokenInfo($comment = null, $delete = null, $expire = null, $privsep = null, $regenerate = null)
-        {
-            $params = [
-                'comment' => $comment,
-                'delete' => $delete,
-                'expire' => $expire,
-                'privsep' => $privsep,
-                'regenerate' => $regenerate
-            ];
-            return $this->client->set("/access/users/{$this->userid}/token/{$this->tokenid}", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessGroups
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessGroups
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-        /**
-         * Get ItemGroupsAccessGroupid
-         * @param groupid
-         * @return PVEItemGroupsAccessGroupid
-         */
-        public function get($groupid)
-        {
-            return new PVEItemGroupsAccessGroupid($this->client, $groupid);
-        }
-
-        /**
-         * Group index.
-         * @return Result
-         */
-
-        public function index()
-        {
-            return $this->client->get("/access/groups");
-        }
-        /**
-         * Create new group.
-         * @param string $groupid 
-         * @param string $comment 
-         * @return Result
-         */
-
-        public function createGroup($groupid, $comment = null)
-        {
-            $params = [
-                'groupid' => $groupid,
-                'comment' => $comment
-            ];
-            return $this->client->create("/access/groups", $params);
-        }
-    }
-    /**
-     * Class PVEItemGroupsAccessGroupid
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemGroupsAccessGroupid
-    {
-
-        /**
-         * @ignore
-         */
-        private $groupid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $groupid)
-        {
-            $this->client = $client;
-            $this->groupid = $groupid;
-        }
-
-
-
-        /**
-         * Delete group.
-         * @return Result
-         */
-
-        public function deleteGroup()
-        {
-            return $this->client->delete("/access/groups/{$this->groupid}");
-        }
-        /**
-         * Get group configuration.
-         * @return Result
-         */
-
-        public function readGroup()
-        {
-            return $this->client->get("/access/groups/{$this->groupid}");
-        }
-        /**
-         * Update group data.
-         * @param string $comment 
-         * @return Result
-         */
-
-        public function updateGroup($comment = null)
-        {
-            $params = ['comment' => $comment];
-            return $this->client->set("/access/groups/{$this->groupid}", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessRoles
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessRoles
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-        /**
-         * Get ItemRolesAccessRoleid
-         * @param roleid
-         * @return PVEItemRolesAccessRoleid
-         */
-        public function get($roleid)
-        {
-            return new PVEItemRolesAccessRoleid($this->client, $roleid);
-        }
-
-        /**
-         * Role index.
-         * @return Result
-         */
-
-        public function index()
-        {
-            return $this->client->get("/access/roles");
-        }
-        /**
-         * Create new role.
-         * @param string $roleid 
-         * @param string $privs 
-         * @return Result
-         */
-
-        public function createRole($roleid, $privs = null)
-        {
-            $params = [
-                'roleid' => $roleid,
-                'privs' => $privs
-            ];
-            return $this->client->create("/access/roles", $params);
-        }
-    }
-    /**
-     * Class PVEItemRolesAccessRoleid
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemRolesAccessRoleid
-    {
-
-        /**
-         * @ignore
-         */
-        private $roleid;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $roleid)
-        {
-            $this->client = $client;
-            $this->roleid = $roleid;
-        }
-
-
-
-        /**
-         * Delete role.
-         * @return Result
-         */
-
-        public function deleteRole()
-        {
-            return $this->client->delete("/access/roles/{$this->roleid}");
-        }
-        /**
-         * Get role configuration.
-         * @return Result
-         */
-
-        public function readRole()
-        {
-            return $this->client->get("/access/roles/{$this->roleid}");
-        }
-        /**
-         * Update an existing role.
-         * @param bool $append 
-         * @param string $privs 
-         * @return Result
-         */
-
-        public function updateRole($append = null, $privs = null)
-        {
-            $params = [
-                'append' => $append,
-                'privs' => $privs
-            ];
-            return $this->client->set("/access/roles/{$this->roleid}", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessAcl
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessAcl
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Get Access Control List (ACLs).
-         * @return Result
-         */
-
-        public function readAcl()
-        {
-            return $this->client->get("/access/acl");
-        }
-        /**
-         * Update Access Control List (add or remove permissions).
-         * @param string $path Access control path
-         * @param string $roles List of roles.
-         * @param bool $delete Remove permissions (instead of adding it).
-         * @param string $groups List of groups.
-         * @param bool $propagate Allow to propagate (inherit) permissions.
-         * @param string $tokens List of API tokens.
-         * @param string $users List of users.
-         * @return Result
-         */
-
-        public function updateAcl($path, $roles, $delete = null, $groups = null, $propagate = null, $tokens = null, $users = null)
-        {
-            $params = [
-                'path' => $path,
-                'roles' => $roles,
-                'delete' => $delete,
-                'groups' => $groups,
-                'propagate' => $propagate,
-                'tokens' => $tokens,
-                'users' => $users
-            ];
-            return $this->client->set("/access/acl", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessDomains
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessDomains
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-        /**
-         * Get ItemDomainsAccessRealm
-         * @param realm
-         * @return PVEItemDomainsAccessRealm
-         */
-        public function get($realm)
-        {
-            return new PVEItemDomainsAccessRealm($this->client, $realm);
-        }
-
-        /**
-         * Authentication domain index.
-         * @return Result
-         */
-
-        public function index()
-        {
-            return $this->client->get("/access/domains");
-        }
-        /**
-         * Add an authentication server.
-         * @param string $realm Authentication domain ID
-         * @param string $type Realm type.
-         *   Enum: ad,ldap,openid,pam,pve
-         * @param string $acr_values Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-         * @param string $audiences A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-         * @param bool $autocreate Automatically create users if they do not exist.
-         * @param string $base_dn LDAP base domain name
-         * @param string $bind_dn LDAP bind domain name
-         * @param string $capath Path to the CA certificate store
-         * @param bool $case_sensitive username is case-sensitive
-         * @param string $cert Path to the client certificate
-         * @param string $certkey Path to the client certificate key
-         * @param bool $check_connection Check bind connection to the server.
-         * @param string $client_id OpenID Client ID
-         * @param string $client_key OpenID Client Key
-         * @param string $comment Description.
-         * @param bool $default Use this as default realm
-         * @param string $domain AD domain name
-         * @param string $filter LDAP filter for user sync.
-         * @param string $group_classes The objectclasses for groups.
-         * @param string $group_dn LDAP base domain name for group sync. If not set, the base_dn will be used.
-         * @param string $group_filter LDAP filter for group sync.
-         * @param string $group_name_attr LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-         * @param bool $groups_autocreate Automatically create groups if they do not exist.
-         * @param string $groups_claim OpenID claim used to retrieve groups with.
-         * @param bool $groups_overwrite All groups will be overwritten for the user on login.
-         * @param string $issuer_url OpenID Issuer Url
-         * @param string $mode LDAP protocol mode.
-         *   Enum: ldap,ldaps,ldap+starttls
-         * @param string $password LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
-         * @param int $port Server port.
-         * @param string $prompt Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-         * @param bool $query_userinfo Enables querying the userinfo endpoint for claims values.
-         * @param string $scopes Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-         * @param bool $secure Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-         * @param string $server1 Server IP address (or DNS name)
-         * @param string $server2 Fallback Server IP address (or DNS name)
-         * @param string $sslversion LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
-         *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-         * @param string $sync_defaults_options The default options for behavior of synchronizations.
-         * @param string $sync_attributes Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-         * @param string $tfa Use Two-factor authentication.
-         * @param string $user_attr LDAP user attribute name
-         * @param string $user_classes The objectclasses for users.
-         * @param string $username_claim OpenID claim used to generate the unique username.
-         * @param bool $verify Verify the server's SSL certificate
-         * @return Result
-         */
-
-        public function create($realm, $type, $acr_values = null, $audiences = null, $autocreate = null, $base_dn = null, $bind_dn = null, $capath = null, $case_sensitive = null, $cert = null, $certkey = null, $check_connection = null, $client_id = null, $client_key = null, $comment = null, $default = null, $domain = null, $filter = null, $group_classes = null, $group_dn = null, $group_filter = null, $group_name_attr = null, $groups_autocreate = null, $groups_claim = null, $groups_overwrite = null, $issuer_url = null, $mode = null, $password = null, $port = null, $prompt = null, $query_userinfo = null, $scopes = null, $secure = null, $server1 = null, $server2 = null, $sslversion = null, $sync_defaults_options = null, $sync_attributes = null, $tfa = null, $user_attr = null, $user_classes = null, $username_claim = null, $verify = null)
-        {
-            $params = [
-                'realm' => $realm,
-                'type' => $type,
-                'acr-values' => $acr_values,
-                'audiences' => $audiences,
-                'autocreate' => $autocreate,
-                'base_dn' => $base_dn,
-                'bind_dn' => $bind_dn,
-                'capath' => $capath,
-                'case-sensitive' => $case_sensitive,
-                'cert' => $cert,
-                'certkey' => $certkey,
-                'check-connection' => $check_connection,
-                'client-id' => $client_id,
-                'client-key' => $client_key,
-                'comment' => $comment,
-                'default' => $default,
-                'domain' => $domain,
-                'filter' => $filter,
-                'group_classes' => $group_classes,
-                'group_dn' => $group_dn,
-                'group_filter' => $group_filter,
-                'group_name_attr' => $group_name_attr,
-                'groups-autocreate' => $groups_autocreate,
-                'groups-claim' => $groups_claim,
-                'groups-overwrite' => $groups_overwrite,
-                'issuer-url' => $issuer_url,
-                'mode' => $mode,
-                'password' => $password,
-                'port' => $port,
-                'prompt' => $prompt,
-                'query-userinfo' => $query_userinfo,
-                'scopes' => $scopes,
-                'secure' => $secure,
-                'server1' => $server1,
-                'server2' => $server2,
-                'sslversion' => $sslversion,
-                'sync-defaults-options' => $sync_defaults_options,
-                'sync_attributes' => $sync_attributes,
-                'tfa' => $tfa,
-                'user_attr' => $user_attr,
-                'user_classes' => $user_classes,
-                'username-claim' => $username_claim,
-                'verify' => $verify
-            ];
-            return $this->client->create("/access/domains", $params);
-        }
-    }
-    /**
-     * Class PVEItemDomainsAccessRealm
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemDomainsAccessRealm
-    {
-
-        /**
-         * @ignore
-         */
-        private $realm;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $realm)
-        {
-            $this->client = $client;
-            $this->realm = $realm;
-        }
-
-        /**
-         * @ignore
-         */
-        private $sync;
-        /**
-         * Get RealmDomainsAccessSync
-         * @return PVERealmDomainsAccessSync
-         */
-        public function getSync()
-        {
-            return $this->sync ?: ($this->sync = new PVERealmDomainsAccessSync($this->client, $this->realm));
-        }
-
-
-        /**
-         * Delete an authentication server.
-         * @return Result
-         */
-
-        public function delete()
-        {
-            return $this->client->delete("/access/domains/{$this->realm}");
-        }
-        /**
-         * Get auth server configuration.
-         * @return Result
-         */
-
-        public function read()
-        {
-            return $this->client->get("/access/domains/{$this->realm}");
-        }
-        /**
-         * Update authentication server settings.
-         * @param string $acr_values Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-         * @param string $audiences A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-         * @param bool $autocreate Automatically create users if they do not exist.
-         * @param string $base_dn LDAP base domain name
-         * @param string $bind_dn LDAP bind domain name
-         * @param string $capath Path to the CA certificate store
-         * @param bool $case_sensitive username is case-sensitive
-         * @param string $cert Path to the client certificate
-         * @param string $certkey Path to the client certificate key
-         * @param bool $check_connection Check bind connection to the server.
-         * @param string $client_id OpenID Client ID
-         * @param string $client_key OpenID Client Key
-         * @param string $comment Description.
-         * @param bool $default Use this as default realm
-         * @param string $delete A list of settings you want to delete.
-         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-         * @param string $domain AD domain name
-         * @param string $filter LDAP filter for user sync.
-         * @param string $group_classes The objectclasses for groups.
-         * @param string $group_dn LDAP base domain name for group sync. If not set, the base_dn will be used.
-         * @param string $group_filter LDAP filter for group sync.
-         * @param string $group_name_attr LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-         * @param bool $groups_autocreate Automatically create groups if they do not exist.
-         * @param string $groups_claim OpenID claim used to retrieve groups with.
-         * @param bool $groups_overwrite All groups will be overwritten for the user on login.
-         * @param string $issuer_url OpenID Issuer Url
-         * @param string $mode LDAP protocol mode.
-         *   Enum: ldap,ldaps,ldap+starttls
-         * @param string $password LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
-         * @param int $port Server port.
-         * @param string $prompt Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-         * @param bool $query_userinfo Enables querying the userinfo endpoint for claims values.
-         * @param string $scopes Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-         * @param bool $secure Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-         * @param string $server1 Server IP address (or DNS name)
-         * @param string $server2 Fallback Server IP address (or DNS name)
-         * @param string $sslversion LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
-         *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-         * @param string $sync_defaults_options The default options for behavior of synchronizations.
-         * @param string $sync_attributes Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-         * @param string $tfa Use Two-factor authentication.
-         * @param string $user_attr LDAP user attribute name
-         * @param string $user_classes The objectclasses for users.
-         * @param bool $verify Verify the server's SSL certificate
-         * @return Result
-         */
-
-        public function update($acr_values = null, $audiences = null, $autocreate = null, $base_dn = null, $bind_dn = null, $capath = null, $case_sensitive = null, $cert = null, $certkey = null, $check_connection = null, $client_id = null, $client_key = null, $comment = null, $default = null, $delete = null, $digest = null, $domain = null, $filter = null, $group_classes = null, $group_dn = null, $group_filter = null, $group_name_attr = null, $groups_autocreate = null, $groups_claim = null, $groups_overwrite = null, $issuer_url = null, $mode = null, $password = null, $port = null, $prompt = null, $query_userinfo = null, $scopes = null, $secure = null, $server1 = null, $server2 = null, $sslversion = null, $sync_defaults_options = null, $sync_attributes = null, $tfa = null, $user_attr = null, $user_classes = null, $verify = null)
-        {
-            $params = [
-                'acr-values' => $acr_values,
-                'audiences' => $audiences,
-                'autocreate' => $autocreate,
-                'base_dn' => $base_dn,
-                'bind_dn' => $bind_dn,
-                'capath' => $capath,
-                'case-sensitive' => $case_sensitive,
-                'cert' => $cert,
-                'certkey' => $certkey,
-                'check-connection' => $check_connection,
-                'client-id' => $client_id,
-                'client-key' => $client_key,
-                'comment' => $comment,
-                'default' => $default,
-                'delete' => $delete,
-                'digest' => $digest,
-                'domain' => $domain,
-                'filter' => $filter,
-                'group_classes' => $group_classes,
-                'group_dn' => $group_dn,
-                'group_filter' => $group_filter,
-                'group_name_attr' => $group_name_attr,
-                'groups-autocreate' => $groups_autocreate,
-                'groups-claim' => $groups_claim,
-                'groups-overwrite' => $groups_overwrite,
-                'issuer-url' => $issuer_url,
-                'mode' => $mode,
-                'password' => $password,
-                'port' => $port,
-                'prompt' => $prompt,
-                'query-userinfo' => $query_userinfo,
-                'scopes' => $scopes,
-                'secure' => $secure,
-                'server1' => $server1,
-                'server2' => $server2,
-                'sslversion' => $sslversion,
-                'sync-defaults-options' => $sync_defaults_options,
-                'sync_attributes' => $sync_attributes,
-                'tfa' => $tfa,
-                'user_attr' => $user_attr,
-                'user_classes' => $user_classes,
-                'verify' => $verify
-            ];
-            return $this->client->set("/access/domains/{$this->realm}", $params);
-        }
-    }
-    /**
-     * Class PVERealmDomainsAccessSync
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVERealmDomainsAccessSync
-    {
-
-        /**
-         * @ignore
-         */
-        private $realm;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $realm)
-        {
-            $this->client = $client;
-            $this->realm = $realm;
-        }
-
-
-
-        /**
-         * Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
-         * @param bool $dry_run If set, does not write anything.
-         * @param bool $enable_new Enable newly synced users immediately.
-         * @param bool $full DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
-         * @param bool $purge DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
-         * @param string $remove_vanished A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
-         * @param string $scope Select what to sync.
-         *   Enum: users,groups,both
-         * @return Result
-         */
-
-        public function sync($dry_run = null, $enable_new = null, $full = null, $purge = null, $remove_vanished = null, $scope = null)
-        {
-            $params = [
-                'dry-run' => $dry_run,
-                'enable-new' => $enable_new,
-                'full' => $full,
-                'purge' => $purge,
-                'remove-vanished' => $remove_vanished,
-                'scope' => $scope
-            ];
-            return $this->client->create("/access/domains/{$this->realm}/sync", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessOpenid
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessOpenid
+    class PVEPluginsStorage
     {
 
         /**
@@ -29722,26 +31570,14 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
-        private $authUrl;
+        private $plugin;
         /**
-         * Get OpenidAccessAuthUrl
-         * @return PVEOpenidAccessAuthUrl
+         * Get StoragePluginsPlugin
+         * @return PVEStoragePluginsPlugin
          */
-        public function getAuthUrl()
+        public function getPlugin()
         {
-            return $this->authUrl ?: ($this->authUrl = new PVEOpenidAccessAuthUrl($this->client));
-        }
-        /**
-         * @ignore
-         */
-        private $login;
-        /**
-         * Get OpenidAccessLogin
-         * @return PVEOpenidAccessLogin
-         */
-        public function getLogin()
-        {
-            return $this->login ?: ($this->login = new PVEOpenidAccessLogin($this->client));
+            return $this->plugin ?: ($this->plugin = new PVEStoragePluginsPlugin($this->client));
         }
 
 
@@ -29752,94 +31588,14 @@ namespace Corsinvest\ProxmoxVE\Api {
 
         public function index()
         {
-            return $this->client->get("/access/openid");
+            return $this->client->get("/plugins/storage");
         }
     }
     /**
-     * Class PVEOpenidAccessAuthUrl
+     * Class PVEStoragePluginsPlugin
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
-    class PVEOpenidAccessAuthUrl
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Get the OpenId Authorization Url for the specified realm.
-         * @param string $realm Authentication domain ID
-         * @param string $redirect_url Redirection Url. The client should set this to the used server url (location.origin).
-         * @return Result
-         */
-
-        public function authUrl($realm, $redirect_url)
-        {
-            $params = [
-                'realm' => $realm,
-                'redirect-url' => $redirect_url
-            ];
-            return $this->client->create("/access/openid/auth-url", $params);
-        }
-    }
-
-    /**
-     * Class PVEOpenidAccessLogin
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEOpenidAccessLogin
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Verify OpenID authorization code and create a ticket.
-         * @param string $code OpenId authorization code.
-         * @param string $redirect_url Redirection Url. The client should set this to the used server url (location.origin).
-         * @param string $state OpenId state.
-         * @return Result
-         */
-
-        public function login($code, $redirect_url, $state)
-        {
-            $params = [
-                'code' => $code,
-                'redirect-url' => $redirect_url,
-                'state' => $state
-            ];
-            return $this->client->create("/access/openid/login", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessTfa
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessTfa
+    class PVEStoragePluginsPlugin
     {
 
         /**
@@ -29857,36 +31613,39 @@ namespace Corsinvest\ProxmoxVE\Api {
 
 
         /**
-         * Get ItemTfaAccessUserid
-         * @param userid
-         * @return PVEItemTfaAccessUserid
+         * Get ItemPluginStoragePluginsType
+         * @param type
+         * @return PVEItemPluginStoragePluginsType
          */
-        public function get($userid)
+        public function get($type)
         {
-            return new PVEItemTfaAccessUserid($this->client, $userid);
+            return new PVEItemPluginStoragePluginsType($this->client, $type);
         }
 
         /**
-         * List TFA configurations of users.
+         * List all available storage plugins and their metadata.
+         * @param string $origin Only list plugins of this origin.
+         *   Enum: builtin,custom
          * @return Result
          */
 
-        public function listTfa()
+        public function index($origin = null)
         {
-            return $this->client->get("/access/tfa");
+            $params = ['origin' => $origin];
+            return $this->client->get("/plugins/storage/plugin", $params);
         }
     }
     /**
-     * Class PVEItemTfaAccessUserid
+     * Class PVEItemPluginStoragePluginsType
      * @package Corsinvest\VE\ProxmoxVE\Api
      */
-    class PVEItemTfaAccessUserid
+    class PVEItemPluginStoragePluginsType
     {
 
         /**
          * @ignore
          */
-        private $userid;
+        private $type;
         /**
          * @ignore
          */
@@ -29895,311 +31654,22 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * @ignore
          */
-        public function __construct($client, $userid)
+        public function __construct($client, $type)
         {
             $this->client = $client;
-            $this->userid = $userid;
+            $this->type = $type;
         }
 
 
-        /**
-         * Get ItemUseridTfaAccessId
-         * @param id
-         * @return PVEItemUseridTfaAccessId
-         */
-        public function get($id)
-        {
-            return new PVEItemUseridTfaAccessId($this->client, $this->userid, $id);
-        }
 
         /**
-         * List TFA configurations of users.
+         * Fetch metadata of a storage plugin.
          * @return Result
          */
 
-        public function listUserTfa()
+        public function info()
         {
-            return $this->client->get("/access/tfa/{$this->userid}");
-        }
-        /**
-         * Add a TFA entry for a user.
-         * @param string $type TFA Entry Type.
-         *   Enum: totp,u2f,webauthn,recovery,yubico
-         * @param string $challenge When responding to a u2f challenge: the original challenge string
-         * @param string $description A description to distinguish multiple entries from one another
-         * @param string $password The current password of the user performing the change.
-         * @param string $totp A totp URI.
-         * @param string $value The current value for the provided totp URI, or a Webauthn/U2F challenge response
-         * @return Result
-         */
-
-        public function addTfaEntry($type, $challenge = null, $description = null, $password = null, $totp = null, $value = null)
-        {
-            $params = [
-                'type' => $type,
-                'challenge' => $challenge,
-                'description' => $description,
-                'password' => $password,
-                'totp' => $totp,
-                'value' => $value
-            ];
-            return $this->client->create("/access/tfa/{$this->userid}", $params);
-        }
-    }
-    /**
-     * Class PVEItemUseridTfaAccessId
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEItemUseridTfaAccessId
-    {
-
-        /**
-         * @ignore
-         */
-        private $userid;
-
-        /**
-         * @ignore
-         */
-        private $id;
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client, $userid, $id)
-        {
-            $this->client = $client;
-            $this->userid = $userid;
-            $this->id = $id;
-        }
-
-
-
-        /**
-         * Delete a TFA entry by ID.
-         * @param string $password The current password of the user performing the change.
-         * @return Result
-         */
-
-        public function deleteTfa($password = null)
-        {
-            $params = ['password' => $password];
-            return $this->client->delete("/access/tfa/{$this->userid}/{$this->id}", $params);
-        }
-        /**
-         * Fetch a requested TFA entry if present.
-         * @return Result
-         */
-
-        public function getTfaEntry()
-        {
-            return $this->client->get("/access/tfa/{$this->userid}/{$this->id}");
-        }
-        /**
-         * Add a TFA entry for a user.
-         * @param string $description A description to distinguish multiple entries from one another
-         * @param bool $enable Whether the entry should be enabled for login.
-         * @param string $password The current password of the user performing the change.
-         * @return Result
-         */
-
-        public function updateTfaEntry($description = null, $enable = null, $password = null)
-        {
-            $params = [
-                'description' => $description,
-                'enable' => $enable,
-                'password' => $password
-            ];
-            return $this->client->set("/access/tfa/{$this->userid}/{$this->id}", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessTicket
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessTicket
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Dummy. Useful for formatters which want to provide a login page.
-         * @return Result
-         */
-
-        public function getTicket()
-        {
-            return $this->client->get("/access/ticket");
-        }
-        /**
-         * Create or verify authentication ticket.
-         * @param string $password The secret password. This can also be a valid ticket.
-         * @param string $username User name
-         * @param bool $new_format This parameter is now ignored and assumed to be 1.
-         * @param string $otp One-time password for Two-factor authentication.
-         * @param string $path Verify ticket, and check if user have access 'privs' on 'path'
-         * @param string $privs Verify ticket, and check if user have access 'privs' on 'path'
-         * @param string $realm You can optionally pass the realm using this parameter. Normally the realm is simply added to the username &lt;username&gt;@&lt;realm&gt;.
-         * @param string $tfa_challenge The signed TFA challenge string the user wants to respond to.
-         * @return Result
-         */
-
-        public function createTicket($password, $username, $new_format = null, $otp = null, $path = null, $privs = null, $realm = null, $tfa_challenge = null)
-        {
-            $params = [
-                'password' => $password,
-                'username' => $username,
-                'new-format' => $new_format,
-                'otp' => $otp,
-                'path' => $path,
-                'privs' => $privs,
-                'realm' => $realm,
-                'tfa-challenge' => $tfa_challenge
-            ];
-            return $this->client->create("/access/ticket", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessVncticket
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessVncticket
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * verify VNC authentication ticket.
-         * @param string $authid UserId or token
-         * @param string $path Verify ticket, and check if user have access 'privs' on 'path'
-         * @param string $privs Verify ticket, and check if user have access 'privs' on 'path'
-         * @param string $vncticket The VNC ticket.
-         * @param int $port Verify that the ticket is valid for this port.
-         * @return Result
-         */
-
-        public function verifyVncTicket($authid, $path, $privs, $vncticket, $port = null)
-        {
-            $params = [
-                'authid' => $authid,
-                'path' => $path,
-                'privs' => $privs,
-                'vncticket' => $vncticket,
-                'port' => $port
-            ];
-            return $this->client->create("/access/vncticket", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessPassword
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessPassword
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Change user password.
-         * @param string $password The new password.
-         * @param string $userid Full User ID, in the `name@realm` format.
-         * @param string $confirmation_password The current password of the user performing the change.
-         * @return Result
-         */
-
-        public function changePassword($password, $userid, $confirmation_password = null)
-        {
-            $params = [
-                'password' => $password,
-                'userid' => $userid,
-                'confirmation-password' => $confirmation_password
-            ];
-            return $this->client->set("/access/password", $params);
-        }
-    }
-
-    /**
-     * Class PVEAccessPermissions
-     * @package Corsinvest\VE\ProxmoxVE\Api
-     */
-    class PVEAccessPermissions
-    {
-
-        /**
-         * @ignore
-         */
-        private $client;
-
-        /**
-         * @ignore
-         */
-        public function __construct($client)
-        {
-            $this->client = $client;
-        }
-
-
-
-        /**
-         * Retrieve effective permissions of given user/token.
-         * @param string $path Only dump this specific path, not the whole tree.
-         * @param string $userid User ID or full API token ID
-         * @return Result
-         */
-
-        public function permissions($path = null, $userid = null)
-        {
-            $params = [
-                'path' => $path,
-                'userid' => $userid
-            ];
-            return $this->client->get("/access/permissions", $params);
+            return $this->client->get("/plugins/storage/plugin/{$this->type}");
         }
     }
 
@@ -30249,7 +31719,7 @@ namespace Corsinvest\ProxmoxVE\Api {
          * List pools or get pool configuration.
          * @param string $poolid 
          * @param string $type 
-         *   Enum: qemu,lxc,storage
+         *   Enum: qemu,lxc,storage,network
          * @return Result
          */
 
@@ -30281,19 +31751,21 @@ namespace Corsinvest\ProxmoxVE\Api {
          * @param string $poolid 
          * @param bool $allow_move Allow adding a guest even if already in another pool. The guest will be removed from its current pool and added to this one.
          * @param string $comment 
-         * @param bool $delete Remove the passed VMIDs and/or storage IDs instead of adding them.
+         * @param bool $delete Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+         * @param string $network List of network resources to add or remove from this pool. 'vnet/&lt;zone&gt;/&lt;vnet&gt;' allows network devices on the VNet without VLAN tag or trunks, a trailing '/&lt;tag&gt;' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
          * @param string $storage List of storage IDs to add or remove from this pool.
          * @param string $vms List of guest VMIDs to add or remove from this pool.
          * @return Result
          */
 
-        public function updatePool($poolid, $allow_move = null, $comment = null, $delete = null, $storage = null, $vms = null)
+        public function updatePool($poolid, $allow_move = null, $comment = null, $delete = null, $network = null, $storage = null, $vms = null)
         {
             $params = [
                 'poolid' => $poolid,
                 'allow-move' => $allow_move,
                 'comment' => $comment,
                 'delete' => $delete,
+                'network' => $network,
                 'storage' => $storage,
                 'vms' => $vms
             ];
@@ -30339,7 +31811,7 @@ namespace Corsinvest\ProxmoxVE\Api {
         /**
          * Get pool configuration (deprecated, no support for nested pools, use 'GET /pools/?poolid={poolid}').
          * @param string $type 
-         *   Enum: qemu,lxc,storage
+         *   Enum: qemu,lxc,storage,network
          * @return Result
          */
 
@@ -30352,22 +31824,387 @@ namespace Corsinvest\ProxmoxVE\Api {
          * Update pool data (deprecated, no support for nested pools - use 'PUT /pools/?poolid={poolid}' instead).
          * @param bool $allow_move Allow adding a guest even if already in another pool. The guest will be removed from its current pool and added to this one.
          * @param string $comment 
-         * @param bool $delete Remove the passed VMIDs and/or storage IDs instead of adding them.
+         * @param bool $delete Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+         * @param string $network List of network resources to add or remove from this pool. 'vnet/&lt;zone&gt;/&lt;vnet&gt;' allows network devices on the VNet without VLAN tag or trunks, a trailing '/&lt;tag&gt;' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
          * @param string $storage List of storage IDs to add or remove from this pool.
          * @param string $vms List of guest VMIDs to add or remove from this pool.
          * @return Result
          */
 
-        public function updatePoolDeprecated($allow_move = null, $comment = null, $delete = null, $storage = null, $vms = null)
+        public function updatePoolDeprecated($allow_move = null, $comment = null, $delete = null, $network = null, $storage = null, $vms = null)
         {
             $params = [
                 'allow-move' => $allow_move,
                 'comment' => $comment,
                 'delete' => $delete,
+                'network' => $network,
                 'storage' => $storage,
                 'vms' => $vms
             ];
             return $this->client->set("/pools/{$this->poolid}", $params);
+        }
+    }
+
+    /**
+     * Class PVEStorage
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEStorage
+    {
+
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client)
+        {
+            $this->client = $client;
+        }
+
+
+        /**
+         * Get ItemStorageStorage
+         * @param storage
+         * @return PVEItemStorageStorage
+         */
+        public function get($storage)
+        {
+            return new PVEItemStorageStorage($this->client, $storage);
+        }
+
+        /**
+         * Storage index.
+         * @param string $type Only list storage of specific type
+         *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+         * @return Result
+         */
+
+        public function index($type = null)
+        {
+            $params = ['type' => $type];
+            return $this->client->get("/storage", $params);
+        }
+        /**
+         * Create a new storage.
+         * @param string $storage The storage identifier.
+         * @param string $type Storage type.
+         *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+         * @param string $content Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+         * @param bool $create_base_path Create the base directory if it doesn't exist.
+         * @param bool $create_subdirs Populate the base directory with the default structure.
+         * @param bool $disable Flag to disable the storage.
+         * @param string $format Default image format.
+         *   Enum: raw,qcow2,subvol,vmdk
+         * @param string $is_mountpoint Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+         * @param int $max_protected_backups Maximal number of protected backups per guest. Use '-1' for unlimited.
+         * @param bool $mkdir Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+         * @param bool $nocow Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+         * @param string $nodes List of nodes for which the storage configuration applies.
+         * @param string $path Path of the storage in the local file system, for example its base directory or mount point.
+         * @param string $preallocation Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
+         *   Enum: off,metadata,falloc,full
+         * @param string $prune_backups The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+         * @param bool $shared Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+         * @param string $bwlimit Set I/O bandwidth limit for various operations (in KiB/s).
+         * @param string $content_dirs Overrides for default content type directories.
+         * @param string $fs_name The name or identifier of the filesystem.
+         * @param bool $fuse Mount the filesystem through FUSE.
+         * @param string $keyring Client keyring contents (for external clusters).
+         * @param string $monhost IP addresses of monitors (for external clusters).
+         * @param string $options Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+         * @param string $subdir Subdir to mount.
+         * @param string $username The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+         * @param string $domain The name of the user domain (workgroup) to use.
+         * @param string $password The password used for authentication.
+         * @param string $server IP address or hostname of the server.
+         * @param string $share The name of the share to use.
+         * @param string $smbversion SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
+         *   Enum: default,2.0,2.1,3,3.0,3.11
+         * @param bool $snapshot_as_volume_chain Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+         * @param int $port Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+         * @param bool $skip_cert_verification Disable TLS certificate verification, only enable on fully trusted networks!
+         * @param bool $managed_multipath Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+         * @param string $portal iSCSI portal (IP or hostname, optionally with port).
+         * @param string $target iSCSI target name (an iSCSI Qualified Name - IQN).
+         * @param string $base Volume ID of the base volume (automatically activated).
+         * @param string $on_volume_remove Optional actions when removing LVs.
+         * @param bool $saferemove Zero-out data when removing LVs.
+         * @param int $saferemove_stepsize Wipe step size in MiB. It will be capped to the maximum supported by the storage.
+         *   Enum: 1,2,4,8,16,32
+         * @param string $saferemove_throughput Wipe throughput in bytes per second (optional suffix: k, m, or g).
+         * @param bool $tagged_only Only list logical volumes tagged with 'pve-vm-ID'.
+         * @param string $vgname LVM volume group name.
+         * @param string $thinpool Name of the LVM thin pool logical volume.
+         * @param string $export Path exported by the NFS server (e.g., /srv/nfs).
+         * @param int $fast_io_fail_tmo Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+         * @param string $portals TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+         * @param string $subsysnqn The NQN of the NVMe subsystem.
+         * @param string $datastore Proxmox Backup Server datastore name.
+         * @param string $encryption_key Encryption key. Use 'autogen' to generate one automatically without passphrase.
+         * @param string $fingerprint Certificate SHA 256 fingerprint.
+         * @param string $master_pubkey Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+         * @param string $namespace The namespace used for grouping, isolation, or partitioning purposes.
+         * @param string $data_pool Data pool name for erasure-coded images.
+         * @param bool $krbd Always access rbd through krbd kernel module.
+         * @param string $pool Name of the pool that stores images.
+         * @param string $blocksize ZFS block size.
+         * @param string $comstar_hg Host group for COMSTAR views.
+         * @param string $comstar_tg Target group for COMSTAR views.
+         * @param string $iscsiprovider The iSCSI target implementation used on the remote machine.
+         * @param string $lio_tpg Target portal group for Linux LIO targets.
+         * @param bool $nowritecache Disable write caching on the iSCSI target.
+         * @param bool $sparse Use sparse (thin-provisioned) volumes.
+         * @param string $zfs_base_path Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+         * @param string $mountpoint Path to the directory where the storage is mounted.
+         * @return Result
+         */
+
+        public function create($storage, $type, $content = null, $create_base_path = null, $create_subdirs = null, $disable = null, $format = null, $is_mountpoint = null, $max_protected_backups = null, $mkdir = null, $nocow = null, $nodes = null, $path = null, $preallocation = null, $prune_backups = null, $shared = null, $bwlimit = null, $content_dirs = null, $fs_name = null, $fuse = null, $keyring = null, $monhost = null, $options = null, $subdir = null, $username = null, $domain = null, $password = null, $server = null, $share = null, $smbversion = null, $snapshot_as_volume_chain = null, $port = null, $skip_cert_verification = null, $managed_multipath = null, $portal = null, $target = null, $base = null, $on_volume_remove = null, $saferemove = null, $saferemove_stepsize = null, $saferemove_throughput = null, $tagged_only = null, $vgname = null, $thinpool = null, $export = null, $fast_io_fail_tmo = null, $portals = null, $subsysnqn = null, $datastore = null, $encryption_key = null, $fingerprint = null, $master_pubkey = null, $namespace = null, $data_pool = null, $krbd = null, $pool = null, $blocksize = null, $comstar_hg = null, $comstar_tg = null, $iscsiprovider = null, $lio_tpg = null, $nowritecache = null, $sparse = null, $zfs_base_path = null, $mountpoint = null)
+        {
+            $params = [
+                'storage' => $storage,
+                'type' => $type,
+                'content' => $content,
+                'create-base-path' => $create_base_path,
+                'create-subdirs' => $create_subdirs,
+                'disable' => $disable,
+                'format' => $format,
+                'is_mountpoint' => $is_mountpoint,
+                'max-protected-backups' => $max_protected_backups,
+                'mkdir' => $mkdir,
+                'nocow' => $nocow,
+                'nodes' => $nodes,
+                'path' => $path,
+                'preallocation' => $preallocation,
+                'prune-backups' => $prune_backups,
+                'shared' => $shared,
+                'bwlimit' => $bwlimit,
+                'content-dirs' => $content_dirs,
+                'fs-name' => $fs_name,
+                'fuse' => $fuse,
+                'keyring' => $keyring,
+                'monhost' => $monhost,
+                'options' => $options,
+                'subdir' => $subdir,
+                'username' => $username,
+                'domain' => $domain,
+                'password' => $password,
+                'server' => $server,
+                'share' => $share,
+                'smbversion' => $smbversion,
+                'snapshot-as-volume-chain' => $snapshot_as_volume_chain,
+                'port' => $port,
+                'skip-cert-verification' => $skip_cert_verification,
+                'managed-multipath' => $managed_multipath,
+                'portal' => $portal,
+                'target' => $target,
+                'base' => $base,
+                'on-volume-remove' => $on_volume_remove,
+                'saferemove' => $saferemove,
+                'saferemove-stepsize' => $saferemove_stepsize,
+                'saferemove_throughput' => $saferemove_throughput,
+                'tagged_only' => $tagged_only,
+                'vgname' => $vgname,
+                'thinpool' => $thinpool,
+                'export' => $export,
+                'fast-io-fail-tmo' => $fast_io_fail_tmo,
+                'portals' => $portals,
+                'subsysnqn' => $subsysnqn,
+                'datastore' => $datastore,
+                'encryption-key' => $encryption_key,
+                'fingerprint' => $fingerprint,
+                'master-pubkey' => $master_pubkey,
+                'namespace' => $namespace,
+                'data-pool' => $data_pool,
+                'krbd' => $krbd,
+                'pool' => $pool,
+                'blocksize' => $blocksize,
+                'comstar_hg' => $comstar_hg,
+                'comstar_tg' => $comstar_tg,
+                'iscsiprovider' => $iscsiprovider,
+                'lio_tpg' => $lio_tpg,
+                'nowritecache' => $nowritecache,
+                'sparse' => $sparse,
+                'zfs-base-path' => $zfs_base_path,
+                'mountpoint' => $mountpoint
+            ];
+            return $this->client->create("/storage", $params);
+        }
+    }
+    /**
+     * Class PVEItemStorageStorage
+     * @package Corsinvest\VE\ProxmoxVE\Api
+     */
+    class PVEItemStorageStorage
+    {
+
+        /**
+         * @ignore
+         */
+        private $storage;
+        /**
+         * @ignore
+         */
+        private $client;
+
+        /**
+         * @ignore
+         */
+        public function __construct($client, $storage)
+        {
+            $this->client = $client;
+            $this->storage = $storage;
+        }
+
+
+
+        /**
+         * Delete storage configuration.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @return Result
+         */
+
+        public function delete($digest = null)
+        {
+            $params = ['digest' => $digest];
+            return $this->client->delete("/storage/{$this->storage}", $params);
+        }
+        /**
+         * Read storage configuration.
+         * @return Result
+         */
+
+        public function read()
+        {
+            return $this->client->get("/storage/{$this->storage}");
+        }
+        /**
+         * Update storage configuration.
+         * @param string $type Storage type.
+         *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+         * @param string $delete A list of settings you want to delete.
+         * @param string $digest Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+         * @param string $content Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+         * @param bool $create_base_path Create the base directory if it doesn't exist.
+         * @param bool $create_subdirs Populate the base directory with the default structure.
+         * @param bool $disable Flag to disable the storage.
+         * @param string $format Default image format.
+         *   Enum: raw,qcow2,subvol,vmdk
+         * @param string $is_mountpoint Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+         * @param int $max_protected_backups Maximal number of protected backups per guest. Use '-1' for unlimited.
+         * @param bool $mkdir Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+         * @param bool $nocow Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+         * @param string $nodes List of nodes for which the storage configuration applies.
+         * @param string $preallocation Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
+         *   Enum: off,metadata,falloc,full
+         * @param string $prune_backups The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+         * @param bool $shared Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+         * @param string $bwlimit Set I/O bandwidth limit for various operations (in KiB/s).
+         * @param string $content_dirs Overrides for default content type directories.
+         * @param string $fs_name The name or identifier of the filesystem.
+         * @param bool $fuse Mount the filesystem through FUSE.
+         * @param string $keyring Client keyring contents (for external clusters).
+         * @param string $monhost IP addresses of monitors (for external clusters).
+         * @param string $options Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+         * @param string $subdir Subdir to mount.
+         * @param string $username The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+         * @param string $domain The name of the user domain (workgroup) to use.
+         * @param string $password The password used for authentication.
+         * @param string $smbversion SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
+         *   Enum: default,2.0,2.1,3,3.0,3.11
+         * @param int $port Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+         * @param bool $skip_cert_verification Disable TLS certificate verification, only enable on fully trusted networks!
+         * @param bool $managed_multipath Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+         * @param string $on_volume_remove Optional actions when removing LVs.
+         * @param bool $saferemove Zero-out data when removing LVs.
+         * @param int $saferemove_stepsize Wipe step size in MiB. It will be capped to the maximum supported by the storage.
+         *   Enum: 1,2,4,8,16,32
+         * @param string $saferemove_throughput Wipe throughput in bytes per second (optional suffix: k, m, or g).
+         * @param bool $snapshot_as_volume_chain Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+         * @param bool $tagged_only Only list logical volumes tagged with 'pve-vm-ID'.
+         * @param int $fast_io_fail_tmo Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+         * @param string $portals TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+         * @param string $encryption_key Encryption key. Use 'autogen' to generate one automatically without passphrase.
+         * @param string $fingerprint Certificate SHA 256 fingerprint.
+         * @param string $master_pubkey Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+         * @param string $namespace The namespace used for grouping, isolation, or partitioning purposes.
+         * @param string $data_pool Data pool name for erasure-coded images.
+         * @param bool $krbd Always access rbd through krbd kernel module.
+         * @param string $pool Name of the pool that stores images.
+         * @param string $comstar_hg Host group for COMSTAR views.
+         * @param string $comstar_tg Target group for COMSTAR views.
+         * @param string $lio_tpg Target portal group for Linux LIO targets.
+         * @param bool $nowritecache Disable write caching on the iSCSI target.
+         * @param bool $sparse Use sparse (thin-provisioned) volumes.
+         * @param string $zfs_base_path Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+         * @param string $blocksize ZFS block size.
+         * @param string $mountpoint Path to the directory where the storage is mounted.
+         * @return Result
+         */
+
+        public function update($type, $delete = null, $digest = null, $content = null, $create_base_path = null, $create_subdirs = null, $disable = null, $format = null, $is_mountpoint = null, $max_protected_backups = null, $mkdir = null, $nocow = null, $nodes = null, $preallocation = null, $prune_backups = null, $shared = null, $bwlimit = null, $content_dirs = null, $fs_name = null, $fuse = null, $keyring = null, $monhost = null, $options = null, $subdir = null, $username = null, $domain = null, $password = null, $smbversion = null, $port = null, $skip_cert_verification = null, $managed_multipath = null, $on_volume_remove = null, $saferemove = null, $saferemove_stepsize = null, $saferemove_throughput = null, $snapshot_as_volume_chain = null, $tagged_only = null, $fast_io_fail_tmo = null, $portals = null, $encryption_key = null, $fingerprint = null, $master_pubkey = null, $namespace = null, $data_pool = null, $krbd = null, $pool = null, $comstar_hg = null, $comstar_tg = null, $lio_tpg = null, $nowritecache = null, $sparse = null, $zfs_base_path = null, $blocksize = null, $mountpoint = null)
+        {
+            $params = [
+                'type' => $type,
+                'delete' => $delete,
+                'digest' => $digest,
+                'content' => $content,
+                'create-base-path' => $create_base_path,
+                'create-subdirs' => $create_subdirs,
+                'disable' => $disable,
+                'format' => $format,
+                'is_mountpoint' => $is_mountpoint,
+                'max-protected-backups' => $max_protected_backups,
+                'mkdir' => $mkdir,
+                'nocow' => $nocow,
+                'nodes' => $nodes,
+                'preallocation' => $preallocation,
+                'prune-backups' => $prune_backups,
+                'shared' => $shared,
+                'bwlimit' => $bwlimit,
+                'content-dirs' => $content_dirs,
+                'fs-name' => $fs_name,
+                'fuse' => $fuse,
+                'keyring' => $keyring,
+                'monhost' => $monhost,
+                'options' => $options,
+                'subdir' => $subdir,
+                'username' => $username,
+                'domain' => $domain,
+                'password' => $password,
+                'smbversion' => $smbversion,
+                'port' => $port,
+                'skip-cert-verification' => $skip_cert_verification,
+                'managed-multipath' => $managed_multipath,
+                'on-volume-remove' => $on_volume_remove,
+                'saferemove' => $saferemove,
+                'saferemove-stepsize' => $saferemove_stepsize,
+                'saferemove_throughput' => $saferemove_throughput,
+                'snapshot-as-volume-chain' => $snapshot_as_volume_chain,
+                'tagged_only' => $tagged_only,
+                'fast-io-fail-tmo' => $fast_io_fail_tmo,
+                'portals' => $portals,
+                'encryption-key' => $encryption_key,
+                'fingerprint' => $fingerprint,
+                'master-pubkey' => $master_pubkey,
+                'namespace' => $namespace,
+                'data-pool' => $data_pool,
+                'krbd' => $krbd,
+                'pool' => $pool,
+                'comstar_hg' => $comstar_hg,
+                'comstar_tg' => $comstar_tg,
+                'lio_tpg' => $lio_tpg,
+                'nowritecache' => $nowritecache,
+                'sparse' => $sparse,
+                'zfs-base-path' => $zfs_base_path,
+                'blocksize' => $blocksize,
+                'mountpoint' => $mountpoint
+            ];
+            return $this->client->set("/storage/{$this->storage}", $params);
         }
     }
 
